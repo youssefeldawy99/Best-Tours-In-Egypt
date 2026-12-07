@@ -545,22 +545,33 @@
       const dots = document.getElementById('heroDots');
       if (!slides.length) return;
       const targetRouteMap = { packages: '/packages/', cruises: '/cruises/', daytours: '/day-tours/' };
+      const defaultCaptions = [
+        { badge: 'Ministry License #2189 • Since 2008', title: 'Discover the Timeless Wonders of Egypt', subtitle: 'Private Egyptologist-guided holidays, Pyramids of Giza, Luxor temples & Red Sea escapes.', cta: 'Explore Tour Packages', target: '/packages/' },
+        { badge: '5-Star Nile Ships & Boutique Dahabiyas', title: 'Sail Between Luxor & Aswan in Timeless Luxury', subtitle: 'Unforgettable Nile & Lake Nasser cruises with private shore excursions and all-inclusive comfort.', cta: 'Browse Nile Cruises', target: '/cruises/' },
+        { badge: 'Cairo • Alexandria • Luxor • Red Sea', title: 'Private Day Tours & VIP Shore Excursions', subtitle: 'Seamless airport transfers, port pickups, and custom daily adventures tailored to your schedule.', cta: 'View Day Tours', target: '/day-tours/' }
+      ];
 
       container.innerHTML = slides.map((s, i) => {
-        const btnRoute = targetRouteMap[s.ctaTarget] || '/packages/';
+        const def = defaultCaptions[i % defaultCaptions.length];
+        const badgeTxt = (s.badge && s.badge.trim()) ? s.badge : def.badge;
+        const titleTxt = (s.title && s.title.trim()) ? s.title : def.title;
+        const subTxt   = (s.subtitle && s.subtitle.trim()) ? s.subtitle : def.subtitle;
+        const ctaTxt   = (s.ctaText && s.ctaText.trim()) ? s.ctaText : def.cta;
+        const btnRoute = targetRouteMap[s.ctaTarget] || def.target;
+
         return `
           <div class="hero-slide absolute inset-0 transition-opacity duration-700 ${i === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}">
-            <img src="${resolveImg(s.image, 'package', i)}" onerror="this.src='${s.fallback || FALLBACK_IMAGES.package[i % 4]}'" alt="${s.title}" class="w-full h-full object-cover" />
+            <img src="${resolveImg(s.image, 'package', i)}" onerror="this.src='${s.fallback || FALLBACK_IMAGES.package[i % 4]}'" alt="${titleTxt}" class="w-full h-full object-cover" />
             <div class="hero-overlay absolute inset-0"></div>
             <div class="relative z-10 max-w-7xl mx-auto px-14 sm:px-20 lg:px-24 h-full flex items-center">
               <div class="max-w-2xl text-white">
                 <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/20 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4">
-                  <span class="w-2 h-2 rounded-full bg-brandOrange"></span>${s.badge || 'Damas Travel • Egypt Specialists'}
+                  <span class="w-2 h-2 rounded-full bg-brandOrange"></span>${badgeTxt}
                 </span>
-                <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight mb-4">${s.title || ''}</h1>
-                <p class="text-slate-200 text-sm sm:text-lg leading-relaxed mb-7">${s.subtitle || ''}</p>
+                <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight mb-4">${titleTxt}</h1>
+                <p class="text-slate-200 text-sm sm:text-lg leading-relaxed mb-7">${subTxt}</p>
                 <div class="flex flex-wrap gap-3">
-                  <a href="${btnRoute}" onclick="goRoute('${btnRoute}'); return false;" class="bg-brandOrange hover:bg-brandOrange-dark text-white font-bold px-6 py-3.5 rounded-xl transition shadow-lg">${s.ctaText || 'Explore Now'}</a>
+                  <a href="${btnRoute}" onclick="goRoute('${btnRoute}'); return false;" class="bg-brandOrange hover:bg-brandOrange-dark text-white font-bold px-6 py-3.5 rounded-xl transition shadow-lg">${ctaTxt}</a>
                   <button onclick="openTailorModal()" class="bg-white/15 hover:bg-white text-white hover:text-navy backdrop-blur-md border border-white/30 font-bold px-6 py-3.5 rounded-xl transition">✨ Tailor-Make My Trip</button>
                 </div>
               </div>
