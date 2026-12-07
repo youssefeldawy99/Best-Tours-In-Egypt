@@ -21,22 +21,14 @@
             brandOrange: { DEFAULT: '#F37021', light: '#FF863D', dark: '#D45A10' },
             sand: '#F8F9FA'
           },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif']
-          }
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] }
         }
       }
     };
   </script>
   <style>
-    html, body {
-      width: 100%; max-width: 100%; overflow-x: hidden; margin: 0; padding: 0;
-      background-color: #F8F9FA; color: #09233E; font-family: 'Plus Jakarta Sans', sans-serif;
-      scroll-behavior: smooth;
-    }
-    .hero-overlay {
-      background: linear-gradient(95deg, rgba(9,35,62,0.92) 0%, rgba(9,35,62,0.74) 55%, rgba(9,35,62,0.35) 100%);
-    }
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; margin: 0; padding: 0; background-color: #F8F9FA; color: #09233E; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+    .hero-overlay { background: linear-gradient(95deg, rgba(9,35,62,0.92) 0%, rgba(9,35,62,0.74) 55%, rgba(9,35,62,0.35) 100%); }
     .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
     .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 35px -10px rgba(9, 35, 62, 0.14); }
   </style>
@@ -89,9 +81,7 @@
           </div>
         </div>
       </a>
-
       <nav id="desktopNav" class="hidden md:flex items-center gap-1 lg:gap-2"></nav>
-
       <div class="flex items-center gap-2.5">
         <button onclick="openTailorModal()" class="bg-navy hover:bg-teal text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-sm flex items-center gap-1.5">
           <span>✨</span><span>Tailor-Make Trip</span>
@@ -108,11 +98,10 @@
   <main id="publicApp" class="w-full">
     <!-- HOME VIEW -->
     <section id="view-home" class="page-view">
-      <!-- HERO SLIDER WITH FULL HEADLINES & BUTTONS -->
       <div class="relative w-full h-[530px] sm:h-[590px] bg-navy overflow-hidden">
         <div id="heroSlidesContainer" class="w-full h-full relative"></div>
-        <button onclick="prevSlide()" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-brandOrange text-white backdrop-blur-md flex items-center justify-center transition" aria-label="Previous Slide">❮</button>
-        <button onclick="nextSlide()" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-brandOrange text-white backdrop-blur-md flex items-center justify-center transition" aria-label="Next Slide">❯</button>
+        <button onclick="prevSlide()" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-brandOrange text-white backdrop-blur-md flex items-center justify-center transition">❮</button>
+        <button onclick="nextSlide()" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-brandOrange text-white backdrop-blur-md flex items-center justify-center transition">❯</button>
         <div id="heroDots" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"></div>
       </div>
 
@@ -145,9 +134,7 @@
             <input id="quickQuery" type="text" placeholder="Pyramids, Honeymoon, Dahabiya..." class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-navy focus:outline-none focus:border-teal" />
           </div>
           <div class="flex items-end">
-            <button onclick="runQuickSearch()" class="w-full bg-brandOrange hover:bg-brandOrange-dark text-white font-bold py-2.5 px-5 rounded-xl transition shadow-md">
-              🔍 Find My Trip
-            </button>
+            <button onclick="runQuickSearch()" class="w-full bg-brandOrange hover:bg-brandOrange-dark text-white font-bold py-2.5 px-5 rounded-xl transition shadow-md">🔍 Find My Trip</button>
           </div>
         </div>
       </div>
@@ -155,71 +142,42 @@
       <!-- TRUST STRIP -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-white p-4 rounded-2xl border border-slate-100 flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-teal/10 text-teal flex items-center justify-center text-xl shrink-0">🏛️</div>
-            <div><div class="font-bold text-sm text-navy">Licensed Operator</div><div class="text-xs text-slate-500">Ministry License #2189 (Cat. A)</div></div>
-          </div>
-          <div class="bg-white p-4 rounded-2xl border border-slate-100 flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-brandOrange/10 text-brandOrange flex items-center justify-center text-xl shrink-0">🧭</div>
-            <div><div class="font-bold text-sm text-navy">Since 2008</div><div class="text-xs text-slate-500">Alexandria & Cairo Branches</div></div>
-          </div>
-          <div class="bg-white p-4 rounded-2xl border border-slate-100 flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-navy/10 text-navy flex items-center justify-center text-xl shrink-0">🎓</div>
-            <div><div class="font-bold text-sm text-navy">Private Egyptologists</div><div class="text-xs text-slate-500">Multilingual Expert Guides</div></div>
-          </div>
-          <div class="bg-white p-4 rounded-2xl border border-slate-100 flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-teal/10 text-teal flex items-center justify-center text-xl shrink-0">🛡️</div>
-            <div><div class="font-bold text-sm text-navy">24/7 Local Support</div><div class="text-xs text-slate-500">VIP A/C Fleet & Airport Meet</div></div>
-          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-100 flex items-center gap-3.5"><div class="w-11 h-11 rounded-xl bg-teal/10 text-teal flex items-center justify-center text-xl shrink-0">🏛️</div><div><div class="font-bold text-sm text-navy">Licensed Operator</div><div class="text-xs text-slate-500">Ministry License #2189 (Cat. A)</div></div></div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-100 flex items-center gap-3.5"><div class="w-11 h-11 rounded-xl bg-brandOrange/10 text-brandOrange flex items-center justify-center text-xl shrink-0">🧭</div><div><div class="font-bold text-sm text-navy">Since 2008</div><div class="text-xs text-slate-500">Alexandria & Cairo Branches</div></div></div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-100 flex items-center gap-3.5"><div class="w-11 h-11 rounded-xl bg-navy/10 text-navy flex items-center justify-center text-xl shrink-0">🎓</div><div><div class="font-bold text-sm text-navy">Private Egyptologists</div><div class="text-xs text-slate-500">Multilingual Expert Guides</div></div></div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-100 flex items-center gap-3.5"><div class="w-11 h-11 rounded-xl bg-teal/10 text-teal flex items-center justify-center text-xl shrink-0">🛡️</div><div><div class="font-bold text-sm text-navy">24/7 Local Support</div><div class="text-xs text-slate-500">VIP A/C Fleet & Airport Meet</div></div></div>
         </div>
       </div>
 
-      <!-- FEATURED TOUR PACKAGES -->
+      <!-- FEATURED SECTIONS -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-widest text-teal">Curated Multi-Day Holidays</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Featured Egypt Tour Packages</h2>
-          </div>
-          <a href="/packages/" onclick="goRoute('/packages/'); return false;" class="text-sm font-bold text-brandOrange hover:text-navy transition flex items-center gap-1">
-            View All Packages (<span id="homePkgCount">0</span>) →
-          </a>
+          <div><span class="text-xs font-extrabold uppercase tracking-widest text-teal">Curated Multi-Day Holidays</span><h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Featured Egypt Tour Packages</h2></div>
+          <a href="/packages/" onclick="goRoute('/packages/'); return false;" class="text-sm font-bold text-brandOrange hover:text-navy transition">View All Packages (<span id="homePkgCount">0</span>) →</a>
         </div>
         <div id="homePackagesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
 
-      <!-- FEATURED NILE CRUISES -->
       <div class="bg-white border-y border-slate-200/70 py-14">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
-            <div>
-              <span class="text-xs font-extrabold uppercase tracking-widest text-brandOrange">Luxor • Aswan • Dahabiya • Lake Nasser</span>
-              <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Luxury Nile & Lake Cruises</h2>
-            </div>
-            <a href="/cruises/" onclick="goRoute('/cruises/'); return false;" class="text-sm font-bold text-teal hover:text-navy transition flex items-center gap-1">
-              Explore All Cruises (<span id="homeCruiseCount">0</span>) →
-            </a>
+            <div><span class="text-xs font-extrabold uppercase tracking-widest text-brandOrange">Luxor • Aswan • Dahabiya • Lake Nasser</span><h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Luxury Nile & Lake Cruises</h2></div>
+            <a href="/cruises/" onclick="goRoute('/cruises/'); return false;" class="text-sm font-bold text-teal hover:text-navy transition">Explore All Cruises (<span id="homeCruiseCount">0</span>) →</a>
           </div>
           <div id="homeCruisesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
       </div>
 
-      <!-- FEATURED DAY TOURS -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-widest text-teal">Private Excursions & Shore Trips</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Popular Day Tours & Transfers</h2>
-          </div>
-          <a href="/day-tours/" onclick="goRoute('/day-tours/'); return false;" class="text-sm font-bold text-brandOrange hover:text-navy transition flex items-center gap-1">
-            Browse All Day Tours (<span id="homeDayCount">0</span>) →
-          </a>
+          <div><span class="text-xs font-extrabold uppercase tracking-widest text-teal">Private Excursions & Shore Trips</span><h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Popular Day Tours & Transfers</h2></div>
+          <a href="/day-tours/" onclick="goRoute('/day-tours/'); return false;" class="text-sm font-bold text-brandOrange hover:text-navy transition">Browse All Day Tours (<span id="homeDayCount">0</span>) →</a>
         </div>
         <div id="homeDayToursGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
-    <!-- TOUR PACKAGES LISTING VIEW -->
+    <!-- TOUR PACKAGES VIEW -->
     <section id="view-packages" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="mb-8">
         <span class="text-xs font-extrabold uppercase tracking-widest text-teal">Multi-Day Integrated Itineraries</span>
@@ -243,9 +201,7 @@
       <div class="bg-white p-4 rounded-2xl border border-slate-200/80 mb-8 flex flex-wrap items-center justify-between gap-3">
         <div id="dayFilterPills" class="flex flex-wrap gap-2"></div>
         <div class="flex flex-wrap gap-2 w-full sm:w-auto">
-          <select id="dayCityFilter" onchange="renderDayToursPage()" class="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-navy focus:outline-none focus:border-teal">
-            <option value="">All Cities / Ports</option>
-          </select>
+          <select id="dayCityFilter" onchange="renderDayToursPage()" class="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-navy focus:outline-none focus:border-teal"><option value="">All Cities / Ports</option></select>
           <input id="daySearchInput" oninput="renderDayToursPage()" type="text" placeholder="Search day tours..." class="rounded-xl border border-slate-200 px-3.5 py-2 text-sm w-full sm:w-60 focus:outline-none focus:border-teal" />
         </div>
       </div>
@@ -289,7 +245,7 @@
       </div>
     </section>
 
-    <!-- CLIENT CUSTOM PAYMENT INVOICE VIEW (/pay/INV-XXXX) -->
+    <!-- CLIENT CUSTOM PAYMENT INVOICE VIEW -->
     <section id="view-client-pay" class="page-view hidden max-w-2xl mx-auto px-4 sm:px-6 py-14">
       <div id="clientPayCard" class="bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-10"></div>
     </section>
@@ -303,56 +259,31 @@
             <h1 class="text-3xl font-extrabold mt-1 mb-4">Get in Touch With Our Travel Consultants</h1>
             <p class="text-slate-300 text-sm leading-relaxed mb-8">Whether you are planning a private family holiday, honeymoon, Nile cruise, or shore excursion, our licensed Egyptian consultants reply within hours.</p>
             <div class="space-y-4 text-sm">
-              <div class="flex items-start gap-3">
-                <span class="text-lg">📍</span>
-                <div><div class="font-bold text-white">Head Office Address</div><div id="contactAddress" class="text-slate-300">51 Bahaa El Deen El Gatwary – Smouha – Alexandria – Egypt</div></div>
-              </div>
-              <div class="flex items-start gap-3">
-                <span class="text-lg">📞</span>
-                <div><div class="font-bold text-white">Landline & Mobile / WhatsApp</div><div id="contactPhones" class="text-slate-300">+20 3 429 2404 | +20 3 424 5531 | +20 102 888 8547 | +20 114 500 1175</div></div>
-              </div>
-              <div class="flex items-start gap-3">
-                <span class="text-lg">✉️</span>
-                <div><div class="font-bold text-white">Official Email</div><div id="contactEmail" class="text-teal-light">info@besttoursinegypt.com</div></div>
-              </div>
+              <div class="flex items-start gap-3"><span class="text-lg">📍</span><div><div class="font-bold text-white">Head Office Address</div><div id="contactAddress" class="text-slate-300"></div></div></div>
+              <div class="flex items-start gap-3"><span class="text-lg">📞</span><div><div class="font-bold text-white">Landline & Mobile / WhatsApp</div><div id="contactPhones" class="text-slate-300"></div></div></div>
+              <div class="flex items-start gap-3"><span class="text-lg">✉️</span><div><div class="font-bold text-white">Official Email</div><div id="contactEmail" class="text-teal-light"></div></div></div>
             </div>
           </div>
-          <div class="mt-8 pt-6 border-t border-white/10 text-xs text-slate-400">
-            Ministry of Tourism License No. 2189 — Category (A) Tour Operator
-          </div>
+          <div class="mt-8 pt-6 border-t border-white/10 text-xs text-slate-400">Ministry of Tourism License No. 2189 — Category (A) Tour Operator</div>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm">
           <h2 class="text-2xl font-extrabold text-navy mb-2">Send an Inquiry</h2>
           <p class="text-sm text-slate-500 mb-6">Send your travel dates and preferences directly to our WhatsApp desk.</p>
           <form onsubmit="submitContactForm(event)" class="space-y-4">
-            <div>
-              <label class="block text-xs font-bold text-navy mb-1">Full Name</label>
-              <input id="cName" required type="text" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:border-teal" placeholder="John Smith" />
-            </div>
+            <div><label class="block text-xs font-bold text-navy mb-1">Full Name</label><input id="cName" required type="text" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm" placeholder="John Smith" /></div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold text-navy mb-1">Email</label>
-                <input id="cEmail" required type="email" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:border-teal" placeholder="john@example.com" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-navy mb-1">Arrival Date / Guests</label>
-                <input id="cDate" type="text" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:border-teal" placeholder="Oct 2026 • 2 Adults" />
-              </div>
+              <div><label class="block text-xs font-bold text-navy mb-1">Email</label><input id="cEmail" required type="email" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm" placeholder="john@example.com" /></div>
+              <div><label class="block text-xs font-bold text-navy mb-1">Arrival Date / Guests</label><input id="cDate" type="text" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm" placeholder="Oct 2026 • 2 Adults" /></div>
             </div>
-            <div>
-              <label class="block text-xs font-bold text-navy mb-1">Trip Details</label>
-              <textarea id="cMsg" required rows="4" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:border-teal" placeholder="Tell us which cities, Nile cruise, or tours you would like to include..."></textarea>
-            </div>
-            <button type="submit" class="w-full bg-brandOrange hover:bg-brandOrange-dark text-white font-bold py-3 rounded-xl transition shadow-md">
-              💬 Send via WhatsApp & Email
-            </button>
+            <div><label class="block text-xs font-bold text-navy mb-1">Trip Details</label><textarea id="cMsg" required rows="4" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm"></textarea></div>
+            <button type="submit" class="w-full bg-brandOrange hover:bg-brandOrange-dark text-white font-bold py-3 rounded-xl transition shadow-md">💬 Send via WhatsApp & Email</button>
           </form>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER (CLEAN — NO ADMIN BUTTON OR LOCK ICON) -->
+  <!-- FOOTER -->
   <footer class="bg-navy text-slate-300 border-t border-white/10 mt-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
       <div class="flex flex-col items-start">
@@ -371,17 +302,12 @@
               <path d="M55 74C70 70 86 70 100 74C96 87 86 96 73 99C61 95 57 88 63 82C67 78 61 75 55 74Z" fill="#009BA8"/>
             </svg>
             <div class="text-base font-extrabold text-navy tracking-tight mt-1">BEST TOURS</div>
-            <div class="flex items-center gap-1.5">
-              <span class="h-[1.5px] w-4 bg-teal"></span>
-              <span class="text-[10px] font-bold tracking-[0.22em] text-teal">IN EGYPT</span>
-              <span class="h-[1.5px] w-4 bg-teal"></span>
-            </div>
+            <div class="flex items-center gap-1.5"><span class="h-[1.5px] w-4 bg-teal"></span><span class="text-[10px] font-bold tracking-[0.22em] text-teal">IN EGYPT</span><span class="h-[1.5px] w-4 bg-teal"></span></div>
             <div class="text-[8px] font-bold text-navy mt-0.5">POWERED BY <span class="text-brandOrange">DAMAS TRAVEL</span></div>
           </div>
         </div>
         <p id="footerAboutText" class="text-xs text-slate-400 leading-relaxed"></p>
       </div>
-
       <div>
         <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Explore Egypt</h3>
         <ul class="space-y-2.5 text-sm">
@@ -391,7 +317,6 @@
           <li><a href="/day-tours/" onclick="goRoute('/day-tours/'); return false;" class="hover:text-brandOrange transition">Airport Transfers</a></li>
         </ul>
       </div>
-
       <div>
         <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Company & Payment</h3>
         <ul class="space-y-2.5 text-sm">
@@ -406,23 +331,15 @@
           <span class="px-2.5 py-1 rounded bg-white/10 text-white">Western Union</span>
         </div>
       </div>
-
       <div>
         <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Contact Desk</h3>
         <ul class="space-y-2.5 text-xs text-slate-300">
-          <li id="footerAddress">📍 51 Bahaa El Deen El Gatwary – Smouha – Alexandria</li>
-          <li id="footerPhone">📞 +20 102 888 8547 / +20 3 429 2404</li>
-          <li id="footerEmail">✉️ info@besttoursinegypt.com</li>
+          <li id="footerAddress"></li><li id="footerPhone"></li><li id="footerEmail"></li>
         </ul>
         <div id="footerSocials" class="flex items-center gap-3 mt-5"></div>
       </div>
     </div>
-
-    <div class="border-t border-white/10 py-5">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-400">
-        © 2026 Best Tours in Egypt — Damas Travel. All Rights Reserved.
-      </div>
-    </div>
+    <div class="border-t border-white/10 py-5 text-center text-xs text-slate-400">© 2026 Best Tours in Egypt — Damas Travel. All Rights Reserved.</div>
   </footer>
 
   <!-- LIGHTBOX MODAL -->
@@ -440,15 +357,14 @@
       <button onclick="closeTailorModal()" class="absolute top-5 right-5 text-slate-400 hover:text-navy text-xl font-bold">✕</button>
       <span class="text-xs font-extrabold uppercase tracking-widest text-brandOrange">Custom Itinerary Builder</span>
       <h3 class="text-2xl font-extrabold text-navy mt-1 mb-2">Tailor-Make Your Egypt Trip</h3>
-      <p class="text-xs text-slate-500 mb-5">Tell us your preferred destinations, hotel category, and dates — our Damas Travel specialists will send a custom quote.</p>
-      <form onsubmit="submitTailorForm(event)" class="space-y-3.5">
+      <form onsubmit="submitTailorForm(event)" class="space-y-3.5 mt-4">
         <input id="tName" required type="text" placeholder="Your Full Name" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm" />
         <div class="grid grid-cols-2 gap-3">
           <input id="tDays" type="text" placeholder="Duration (e.g. 8 Days)" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm" />
           <input id="tGuests" type="text" placeholder="Guests (e.g. 2 Adults)" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm" />
         </div>
         <input id="tCities" type="text" placeholder="Cities (e.g. Cairo, Nile Cruise, Hurghada)" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm" />
-        <textarea id="tNotes" rows="3" placeholder="Special requests (Honeymoon, Dahabiya, Accessible van, Language)..." class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm"></textarea>
+        <textarea id="tNotes" rows="3" placeholder="Special requests..." class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm"></textarea>
         <button type="submit" class="w-full bg-teal hover:bg-navy text-white font-bold py-3 rounded-xl transition">Request Free Custom Quote</button>
       </form>
     </div>
@@ -456,10 +372,10 @@
 
   <script>
     let SITE_DATA = null;
-    let currentRoute = '/';
     let currentSlide = 0;
     let slideInterval = null;
     let lightboxImages = [];
+    let lightboxKind = 'package';
     let lightboxIdx = 0;
 
     const FALLBACK_IMAGES = {
@@ -483,22 +399,22 @@
       ]
     };
 
+    function slugify(s) {
+      return (s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    }
+
     function resolveImg(path, kind = 'package', idx = 0) {
-      if (!path) {
-        const list = FALLBACK_IMAGES[kind] || FALLBACK_IMAGES.package;
-        return list[idx % list.length];
-      }
-      if (path.startsWith('data:') || path.startsWith('blob:') || path.startsWith('http://') || path.startsWith('https://')) {
-        return path;
-      }
+      const list = FALLBACK_IMAGES[kind] || FALLBACK_IMAGES.package;
+      if (!path || typeof path !== 'string' || path.trim().length < 5) return list[idx % list.length];
+      if (path.startsWith('data:') || path.startsWith('blob:') || path.startsWith('http://') || path.startsWith('https://')) return path;
       return '/' + path.replace(/^\/+/, '');
     }
 
     function handleImgError(imgEl, kind, idx) {
-      if (imgEl.dataset.fallbackApplied) return;
-      imgEl.dataset.fallbackApplied = '1';
       const list = FALLBACK_IMAGES[kind] || FALLBACK_IMAGES.package;
-      imgEl.src = list[idx % list.length];
+      const fb = list[idx % list.length];
+      if (imgEl.src !== fb) imgEl.src = fb;
+      if (lightboxImages[idx]) lightboxImages[idx] = fb;
     }
 
     async function initApp() {
@@ -506,10 +422,9 @@
         const res = await fetch('/site-data.json?v=' + Date.now());
         SITE_DATA = await res.json();
       } catch (err) {
-        document.body.innerHTML = '<div class="p-10 text-center font-bold text-red-600">Unable to load site-data.json. Please ensure the site is served over HTTP.</div>';
+        document.body.innerHTML = '<div class="p-10 text-center font-bold text-red-600">Unable to load site-data.json.</div>';
         return;
       }
-
       applyBrandAndNav();
       renderHeroSlider();
       renderHomeSections();
@@ -530,14 +445,11 @@
       document.getElementById('footerPhone').textContent = `📞 ${m.mobile1 || ''} / ${m.phoneLocal1 || ''}`;
       document.getElementById('footerEmail').textContent = '✉️ ' + (m.email || '');
 
-      // Custom Logo if uploaded from Admin
       if (m.logoUrl) {
         const hImg = document.getElementById('headerCustomLogo');
         const fImg = document.getElementById('footerCustomLogo');
-        hImg.src = resolveImg(m.logoUrl);
-        fImg.src = resolveImg(m.logoUrl);
-        hImg.classList.remove('hidden');
-        fImg.classList.remove('hidden');
+        hImg.src = resolveImg(m.logoUrl); fImg.src = resolveImg(m.logoUrl);
+        hImg.classList.remove('hidden'); fImg.classList.remove('hidden');
         document.getElementById('headerDefaultLogo').classList.add('hidden');
         document.getElementById('footerDefaultLogo').classList.add('hidden');
       }
@@ -545,42 +457,18 @@
       document.getElementById('contactAddress').textContent = m.address || '';
       document.getElementById('contactPhones').textContent = `${m.phoneLocal1 || ''} | ${m.phoneLocal2 || ''} | ${m.mobile1 || ''} | ${m.mobile2 || ''}`;
       document.getElementById('contactEmail').textContent = m.email || '';
+      if (SITE_DATA.pages?.['about-us-2']) document.getElementById('aboutPageBody').textContent = SITE_DATA.pages['about-us-2'].content;
+      if (SITE_DATA.pages?.['payment-facilities']) document.getElementById('paymentPageBody').textContent = SITE_DATA.pages['payment-facilities'].content;
 
-      if (SITE_DATA.pages?.['about-us-2']) {
-        document.getElementById('aboutPageBody').textContent = SITE_DATA.pages['about-us-2'].content;
-      }
-      if (SITE_DATA.pages?.['payment-facilities']) {
-        document.getElementById('paymentPageBody').textContent = SITE_DATA.pages['payment-facilities'].content;
-      }
-
-      const routeMap = {
-        home: '/',
-        packages: '/packages/',
-        daytours: '/day-tours/',
-        cruises: '/cruises/',
-        about: '/about/',
-        contact: '/contact/'
-      };
-
+      const routeMap = { home: '/', packages: '/packages/', daytours: '/day-tours/', cruises: '/cruises/', about: '/about/', contact: '/contact/' };
       const visibleLinks = (m.navItems || []).filter(item => item.visible && item.key !== 'payment');
       document.getElementById('desktopNav').innerHTML = visibleLinks.map(item => {
         const href = routeMap[item.key] || '/';
-        return `
-          <a href="${href}" onclick="goRoute('${href}'); return false;" data-route="${href}"
-             class="nav-link px-3.5 py-2 rounded-xl text-sm font-bold transition text-navy hover:text-brandOrange hover:bg-slate-50">
-            ${item.label}
-          </a>
-        `;
+        return `<a href="${href}" onclick="goRoute('${href}'); return false;" data-route="${href}" class="nav-link px-3.5 py-2 rounded-xl text-sm font-bold transition text-navy hover:text-brandOrange hover:bg-slate-50">${item.label}</a>`;
       }).join('');
-
       document.getElementById('mobileNav').innerHTML = visibleLinks.map(item => {
         const href = routeMap[item.key] || '/';
-        return `
-          <a href="${href}" onclick="goRoute('${href}'); toggleMobileMenu(); return false;"
-             class="block px-4 py-2.5 rounded-xl text-sm font-bold text-navy hover:bg-slate-50">
-            ${item.label}
-          </a>
-        `;
+        return `<a href="${href}" onclick="goRoute('${href}'); toggleMobileMenu(); return false;" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-navy hover:bg-slate-50">${item.label}</a>`;
       }).join('');
 
       const soc = m.social || {};
@@ -591,18 +479,12 @@
       `;
     }
 
-    function toggleMobileMenu() {
-      document.getElementById('mobileNav').classList.toggle('hidden');
-    }
+    function toggleMobileMenu() { document.getElementById('mobileNav').classList.toggle('hidden'); }
 
-    // CLEAN MULTI-PAGE ROUTER (History API)
     function goRoute(path, push = true) {
-      if (push && window.location.pathname !== path) {
-        window.history.pushState({}, '', path);
-      }
+      if (push && window.location.pathname !== path) window.history.pushState({}, '', path);
       handlePath(path);
     }
-
     window.addEventListener('popstate', () => handlePath(window.location.pathname));
 
     function showSection(secId) {
@@ -614,79 +496,54 @@
 
     function handlePath(rawPath) {
       const clean = (rawPath || '/').replace(/\/+$/, '') || '/';
-      currentRoute = clean;
-
       document.querySelectorAll('.nav-link').forEach(a => {
         const r = a.dataset.route.replace(/\/+$/, '') || '/';
-        a.className = (r === clean)
+        const active = (r === clean) || (r !== '/' && clean.startsWith(r + '/'));
+        a.className = active
           ? 'nav-link px-3.5 py-2 rounded-xl text-sm font-bold transition bg-teal/10 text-teal'
           : 'nav-link px-3.5 py-2 rounded-xl text-sm font-bold transition text-navy hover:text-brandOrange hover:bg-slate-50';
       });
 
-      if (clean === '/' || clean === '/index.html') {
-        showSection('home');
-        return;
+      if (clean === '/' || clean === '/index.html') { showSection('home'); return; }
+      if (clean === '/packages' || clean.startsWith('/packages/')) {
+        const subSlug = clean.replace('/packages', '').replace(/^\/+/, '');
+        if (subSlug) {
+          const match = [...new Set((SITE_DATA.packages || []).map(x => x.type))].find(t => slugify(t) === subSlug);
+          if (match) selectedPkgType = match;
+        } else { selectedPkgType = 'ALL'; }
+        setupFilters(); showSection('packages'); renderPackagesPage(); return;
       }
-      if (clean === '/packages') {
-        showSection('packages');
-        renderPackagesPage();
-        return;
+      if (clean === '/day-tours' || clean.startsWith('/day-tours/')) {
+        const subSlug = clean.replace('/day-tours', '').replace(/^\/+/, '');
+        if (subSlug) {
+          const match = [...new Set((SITE_DATA.dayTours || []).map(x => x.type))].find(t => slugify(t) === subSlug);
+          if (match) selectedDayType = match;
+        } else { selectedDayType = 'ALL'; }
+        setupFilters(); showSection('daytours'); renderDayToursPage(); return;
       }
-      if (clean === '/day-tours') {
-        showSection('daytours');
-        renderDayToursPage();
-        return;
+      if (clean === '/cruises' || clean.startsWith('/cruises/')) {
+        const subSlug = clean.replace('/cruises', '').replace(/^\/+/, '');
+        if (subSlug) {
+          const match = [...new Set((SITE_DATA.cruises || []).map(x => x.type))].find(t => slugify(t) === subSlug);
+          if (match) selectedCruiseType = match;
+        } else { selectedCruiseType = 'ALL'; }
+        setupFilters(); showSection('cruises'); renderCruisesPage(); return;
       }
-      if (clean === '/cruises') {
-        showSection('cruises');
-        renderCruisesPage();
-        return;
-      }
-      if (clean === '/about') {
-        showSection('about');
-        return;
-      }
-      if (clean === '/contact') {
-        showSection('contact');
-        return;
-      }
-      if (clean === '/payment') {
-        showSection('payment');
-        return;
-      }
-      if (clean.startsWith('/package/')) {
-        showSection('detail');
-        renderDetailView('package', clean.replace('/package/', ''));
-        return;
-      }
-      if (clean.startsWith('/cruise/')) {
-        showSection('detail');
-        renderDetailView('cruise', clean.replace('/cruise/', ''));
-        return;
-      }
-      if (clean.startsWith('/tour/')) {
-        showSection('detail');
-        renderDetailView('daytour', clean.replace('/tour/', ''));
-        return;
-      }
-      if (clean.startsWith('/pay/')) {
-        showSection('client-pay');
-        renderClientPayView(clean.replace('/pay/', ''));
-        return;
-      }
-
+      if (clean === '/about') { showSection('about'); return; }
+      if (clean === '/contact') { showSection('contact'); return; }
+      if (clean === '/payment') { showSection('payment'); return; }
+      if (clean.startsWith('/package/')) { showSection('detail'); renderDetailView('package', clean.replace('/package/', '')); return; }
+      if (clean.startsWith('/cruise/')) { showSection('detail'); renderDetailView('cruise', clean.replace('/cruise/', '')); return; }
+      if (clean.startsWith('/tour/')) { showSection('detail'); renderDetailView('daytour', clean.replace('/tour/', '')); return; }
+      if (clean.startsWith('/pay/')) { showSection('client-pay'); renderClientPayView(clean.replace('/pay/', '')); return; }
       showSection('home');
     }
 
-    // =========================================================================
-    // HERO SLIDER (FULL HEADLINES, BADGE, SUBTITLE & BUTTONS RESTORED)
-    // =========================================================================
     function renderHeroSlider() {
       const slides = SITE_DATA.heroSlides || [];
       const container = document.getElementById('heroSlidesContainer');
       const dots = document.getElementById('heroDots');
       if (!slides.length) return;
-
       const targetRouteMap = { packages: '/packages/', cruises: '/cruises/', daytours: '/day-tours/' };
 
       container.innerHTML = slides.map((s, i) => {
@@ -703,12 +560,8 @@
                 <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight mb-4">${s.title || ''}</h1>
                 <p class="text-slate-200 text-sm sm:text-lg leading-relaxed mb-7">${s.subtitle || ''}</p>
                 <div class="flex flex-wrap gap-3">
-                  <a href="${btnRoute}" onclick="goRoute('${btnRoute}'); return false;" class="bg-brandOrange hover:bg-brandOrange-dark text-white font-bold px-6 py-3.5 rounded-xl transition shadow-lg">
-                    ${s.ctaText || 'Explore Now'}
-                  </a>
-                  <button onclick="openTailorModal()" class="bg-white/15 hover:bg-white text-white hover:text-navy backdrop-blur-md border border-white/30 font-bold px-6 py-3.5 rounded-xl transition">
-                    ✨ Tailor-Make My Trip
-                  </button>
+                  <a href="${btnRoute}" onclick="goRoute('${btnRoute}'); return false;" class="bg-brandOrange hover:bg-brandOrange-dark text-white font-bold px-6 py-3.5 rounded-xl transition shadow-lg">${s.ctaText || 'Explore Now'}</a>
+                  <button onclick="openTailorModal()" class="bg-white/15 hover:bg-white text-white hover:text-navy backdrop-blur-md border border-white/30 font-bold px-6 py-3.5 rounded-xl transition">✨ Tailor-Make My Trip</button>
                 </div>
               </div>
             </div>
@@ -716,26 +569,15 @@
         `;
       }).join('');
 
-      dots.innerHTML = slides.map((_, i) => `
-        <button onclick="goToSlide(${i})" class="h-2.5 rounded-full transition-all ${i === currentSlide ? 'w-8 bg-brandOrange' : 'w-2.5 bg-white/50 hover:bg-white'}" aria-label="Slide ${i+1}"></button>
-      `).join('');
-
+      dots.innerHTML = slides.map((_, i) => `<button onclick="goToSlide(${i})" class="h-2.5 rounded-full transition-all ${i === currentSlide ? 'w-8 bg-brandOrange' : 'w-2.5 bg-white/50 hover:bg-white'}"></button>`).join('');
       if (slideInterval) clearInterval(slideInterval);
       slideInterval = setInterval(() => nextSlide(), 5500);
     }
 
-    function goToSlide(idx) {
-      const len = (SITE_DATA.heroSlides || []).length;
-      if (!len) return;
-      currentSlide = (idx + len) % len;
-      renderHeroSlider();
-    }
+    function goToSlide(idx) { const len = (SITE_DATA.heroSlides || []).length; if (len) { currentSlide = (idx + len) % len; renderHeroSlider(); } }
     function nextSlide() { goToSlide(currentSlide + 1); }
     function prevSlide() { goToSlide(currentSlide - 1); }
 
-    // =========================================================================
-    // CARDS & LISTING RENDERING
-    // =========================================================================
     function buildCardHtml(item, kind, idx) {
       const routePrefix = kind === 'package' ? 'package' : (kind === 'cruise' ? 'cruise' : 'tour');
       const itemUrl = `/${routePrefix}/${item.slug}/`;
@@ -747,12 +589,8 @@
           <a href="${itemUrl}" onclick="goRoute('${itemUrl}'); return false;" class="relative h-56 bg-slate-200 overflow-hidden block group">
             <img src="${imgUrl}" onerror="handleImgError(this, '${kind}', ${idx})" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
             <div class="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent"></div>
-            <span class="absolute top-3.5 left-3.5 bg-navy/90 text-white text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur-sm">
-              ${item.type || 'Egypt Tour'}
-            </span>
-            <span class="absolute top-3.5 right-3.5 bg-brandOrange text-white text-[11px] font-bold px-3 py-1 rounded-full shadow">
-              ${item.dur}
-            </span>
+            <span class="absolute top-3.5 left-3.5 bg-navy/90 text-white text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur-sm">${item.type || 'Egypt Tour'}</span>
+            <span class="absolute top-3.5 right-3.5 bg-brandOrange text-white text-[11px] font-bold px-3 py-1 rounded-full shadow">${item.dur}</span>
             <div class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-white text-xs font-semibold">
               <span class="truncate">📍 ${item.loc}</span>
               <span class="bg-black/45 px-2 py-0.5 rounded-md shrink-0">📷 ${photoCount}</span>
@@ -761,9 +599,7 @@
           <div class="p-5 flex-1 flex flex-col justify-between">
             <div>
               <div class="text-[11px] font-bold uppercase tracking-wider text-teal mb-1">Runs: ${item.runs}</div>
-              <h3 class="text-lg font-extrabold text-navy hover:text-brandOrange transition line-clamp-2 mb-2">
-                <a href="${itemUrl}" onclick="goRoute('${itemUrl}'); return false;">${item.title}</a>
-              </h3>
+              <h3 class="text-lg font-extrabold text-navy hover:text-brandOrange transition line-clamp-2 mb-2"><a href="${itemUrl}" onclick="goRoute('${itemUrl}'); return false;">${item.title}</a></h3>
               <p class="text-xs text-slate-500 line-clamp-3 leading-relaxed mb-4">${item.brief || ''}</p>
             </div>
             <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
@@ -772,9 +608,7 @@
                 <span class="text-xl font-extrabold text-navy">${item.price > 0 ? '$' + item.price.toLocaleString() : 'On Request'}</span>
                 ${item.price > 0 ? '<span class="text-[11px] text-slate-400">/ person</span>' : ''}
               </div>
-              <a href="${itemUrl}" onclick="goRoute('${itemUrl}'); return false;" class="bg-navy hover:bg-teal text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
-                View Details
-              </a>
+              <a href="${itemUrl}" onclick="goRoute('${itemUrl}'); return false;" class="bg-navy hover:bg-teal text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">View Details</a>
             </div>
           </div>
         </article>
@@ -785,11 +619,9 @@
       const pubPkgs = (SITE_DATA.packages || []).filter(x => x.status === 'publish');
       const pubCruises = (SITE_DATA.cruises || []).filter(x => x.status === 'publish');
       const pubDays = (SITE_DATA.dayTours || []).filter(x => x.status === 'publish');
-
       document.getElementById('homePkgCount').textContent = pubPkgs.length;
       document.getElementById('homeCruiseCount').textContent = pubCruises.length;
       document.getElementById('homeDayCount').textContent = pubDays.length;
-
       document.getElementById('homePackagesGrid').innerHTML = pubPkgs.slice(0, 6).map((p, i) => buildCardHtml(p, 'package', i)).join('');
       document.getElementById('homeCruisesGrid').innerHTML = pubCruises.slice(0, 6).map((c, i) => buildCardHtml(c, 'cruise', i)).join('');
       document.getElementById('homeDayToursGrid').innerHTML = pubDays.slice(0, 6).map((d, i) => buildCardHtml(d, 'daytour', i)).join('');
@@ -801,20 +633,16 @@
 
     function setupFilters() {
       const pkgTypes = ['ALL', ...new Set((SITE_DATA.packages || []).filter(x => x.status === 'publish').map(x => x.type).filter(Boolean))];
-      document.getElementById('pkgFilterPills').innerHTML = pkgTypes.map(t => `
-        <button onclick="selectedPkgType='${t}'; setupFilters(); renderPackagesPage();"
-                class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${selectedPkgType === t ? 'bg-navy text-white' : 'bg-slate-100 text-navy hover:bg-slate-200'}">
-          ${t === 'ALL' ? 'All Packages' : t}
-        </button>
-      `).join('');
+      document.getElementById('pkgFilterPills').innerHTML = pkgTypes.map(t => {
+        const url = t === 'ALL' ? '/packages/' : `/packages/${slugify(t)}/`;
+        return `<a href="${url}" onclick="goRoute('${url}'); return false;" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${selectedPkgType === t ? 'bg-navy text-white' : 'bg-slate-100 text-navy hover:bg-slate-200'}">${t === 'ALL' ? 'All Packages' : t}</a>`;
+      }).join('');
 
       const dayTypes = ['ALL', ...new Set((SITE_DATA.dayTours || []).filter(x => x.status === 'publish').map(x => x.type).filter(Boolean))];
-      document.getElementById('dayFilterPills').innerHTML = dayTypes.map(t => `
-        <button onclick="selectedDayType='${t}'; setupFilters(); renderDayToursPage();"
-                class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${selectedDayType === t ? 'bg-navy text-white' : 'bg-slate-100 text-navy hover:bg-slate-200'}">
-          ${t === 'ALL' ? 'All Day Tours' : t}
-        </button>
-      `).join('');
+      document.getElementById('dayFilterPills').innerHTML = dayTypes.map(t => {
+        const url = t === 'ALL' ? '/day-tours/' : `/day-tours/${slugify(t)}/`;
+        return `<a href="${url}" onclick="goRoute('${url}'); return false;" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${selectedDayType === t ? 'bg-navy text-white' : 'bg-slate-100 text-navy hover:bg-slate-200'}">${t === 'ALL' ? 'All Day Tours' : t}</a>`;
+      }).join('');
 
       const cities = [...new Set((SITE_DATA.dayTours || []).filter(x => x.status === 'publish').map(x => x.loc).filter(Boolean))].sort();
       const citySel = document.getElementById('dayCityFilter');
@@ -823,12 +651,10 @@
       citySel.value = curCity;
 
       const cruiseTypes = ['ALL', ...new Set((SITE_DATA.cruises || []).filter(x => x.status === 'publish').map(x => x.type).filter(Boolean))];
-      document.getElementById('cruiseFilterPills').innerHTML = cruiseTypes.map(t => `
-        <button onclick="selectedCruiseType='${t}'; setupFilters(); renderCruisesPage();"
-                class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${selectedCruiseType === t ? 'bg-navy text-white' : 'bg-slate-100 text-navy hover:bg-slate-200'}">
-          ${t === 'ALL' ? 'All Cruises' : t}
-        </button>
-      `).join('');
+      document.getElementById('cruiseFilterPills').innerHTML = cruiseTypes.map(t => {
+        const url = t === 'ALL' ? '/cruises/' : `/cruises/${slugify(t)}/`;
+        return `<a href="${url}" onclick="goRoute('${url}'); return false;" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${selectedCruiseType === t ? 'bg-navy text-white' : 'bg-slate-100 text-navy hover:bg-slate-200'}">${t === 'ALL' ? 'All Cruises' : t}</a>`;
+      }).join('');
     }
 
     function renderPackagesPage() {
@@ -836,9 +662,7 @@
       const list = (SITE_DATA.packages || []).filter(x => x.status === 'publish')
         .filter(x => selectedPkgType === 'ALL' || x.type === selectedPkgType)
         .filter(x => !q || x.title.toLowerCase().includes(q) || x.loc.toLowerCase().includes(q));
-      document.getElementById('packagesGrid').innerHTML = list.length
-        ? list.map((p, i) => buildCardHtml(p, 'package', i)).join('')
-        : '<div class="col-span-full text-center py-12 text-slate-500 font-semibold">No matching tour packages found.</div>';
+      document.getElementById('packagesGrid').innerHTML = list.length ? list.map((p, i) => buildCardHtml(p, 'package', i)).join('') : '<div class="col-span-full text-center py-12 text-slate-500 font-semibold">No matching tour packages found.</div>';
     }
 
     function renderDayToursPage() {
@@ -848,9 +672,7 @@
         .filter(x => selectedDayType === 'ALL' || x.type === selectedDayType)
         .filter(x => !city || x.loc === city)
         .filter(x => !q || x.title.toLowerCase().includes(q) || x.loc.toLowerCase().includes(q));
-      document.getElementById('dayToursGrid').innerHTML = list.length
-        ? list.map((d, i) => buildCardHtml(d, 'daytour', i)).join('')
-        : '<div class="col-span-full text-center py-12 text-slate-500 font-semibold">No matching day tours found.</div>';
+      document.getElementById('dayToursGrid').innerHTML = list.length ? list.map((d, i) => buildCardHtml(d, 'daytour', i)).join('') : '<div class="col-span-full text-center py-12 text-slate-500 font-semibold">No matching day tours found.</div>';
     }
 
     function renderCruisesPage() {
@@ -858,9 +680,7 @@
       const list = (SITE_DATA.cruises || []).filter(x => x.status === 'publish')
         .filter(x => selectedCruiseType === 'ALL' || x.type === selectedCruiseType)
         .filter(x => !q || x.title.toLowerCase().includes(q) || x.loc.toLowerCase().includes(q));
-      document.getElementById('cruisesGrid').innerHTML = list.length
-        ? list.map((c, i) => buildCardHtml(c, 'cruise', i)).join('')
-        : '<div class="col-span-full text-center py-12 text-slate-500 font-semibold">No matching cruises found.</div>';
+      document.getElementById('cruisesGrid').innerHTML = list.length ? list.map((c, i) => buildCardHtml(c, 'cruise', i)).join('') : '<div class="col-span-full text-center py-12 text-slate-500 font-semibold">No matching cruises found.</div>';
     }
 
     function runQuickSearch() {
@@ -874,9 +694,6 @@
       else { document.getElementById('daySearchInput').value = term; renderDayToursPage(); }
     }
 
-    // =========================================================================
-    // SINGLE ITEM DETAIL VIEW
-    // =========================================================================
     function renderDetailView(kind, slug) {
       const arr = kind === 'package' ? SITE_DATA.packages : (kind === 'cruise' ? SITE_DATA.cruises : SITE_DATA.dayTours);
       const item = (arr || []).find(x => x.slug === slug) || (arr || [])[0];
@@ -888,30 +705,27 @@
         document.getElementById('docKeys').setAttribute('content', item.seo.keywords || '');
       }
 
-      const rawGallery = (item.gallery && item.gallery.length) ? item.gallery : [item.img];
-      lightboxImages = rawGallery.map((g, idx) => resolveImg(g, kind, idx));
+      const rawList = [item.img, ...(item.gallery || [])].filter(Boolean);
+      const uniqueRaw = [...new Set(rawList)];
+      lightboxKind = kind;
+      lightboxImages = uniqueRaw.length ? uniqueRaw.map((g, idx) => resolveImg(g, kind, idx)) : [FALLBACK_IMAGES[kind][0]];
 
       const backRoute = kind === 'package' ? '/packages/' : (kind === 'cruise' ? '/cruises/' : '/day-tours/');
       const backLabel = kind === 'package' ? 'Back to Tour Packages' : (kind === 'cruise' ? 'Back to Cruises' : 'Back to Day Tours');
 
       document.getElementById('detailContainer').innerHTML = `
-        <a href="${backRoute}" onclick="goRoute('${backRoute}'); return false;" class="inline-flex items-center gap-2 text-sm font-bold text-teal hover:text-navy mb-6">
-          ← ${backLabel}
-        </a>
-
+        <a href="${backRoute}" onclick="goRoute('${backRoute}'); return false;" class="inline-flex items-center gap-2 text-sm font-bold text-teal hover:text-navy mb-6">← ${backLabel}</a>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div class="lg:col-span-2 space-y-6">
             <div class="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm">
-              <div class="relative h-72 sm:h-[430px] bg-slate-200 cursor-zoom-in group" onclick="openLightbox(0)">
+              <div class="relative h-72 sm:h-[430px] bg-slate-200 cursor-zoom-in" onclick="openLightbox(0)">
                 <img id="detailMainImg" src="${lightboxImages[0]}" onerror="handleImgError(this, '${kind}', 0)" alt="${item.title}" class="w-full h-full object-cover" />
-                <span class="absolute bottom-4 right-4 bg-navy/85 text-white text-xs font-bold px-3.5 py-2 rounded-xl backdrop-blur-md">
-                  🔍 View Fullscreen Gallery (${lightboxImages.length} Photos)
-                </span>
+                <span class="absolute bottom-4 right-4 bg-navy/85 text-white text-xs font-bold px-3.5 py-2 rounded-xl backdrop-blur-md">🔍 View Fullscreen Gallery (${lightboxImages.length} Photos)</span>
               </div>
               ${lightboxImages.length > 1 ? `
                 <div class="p-4 bg-slate-50 border-t border-slate-100 flex gap-3 overflow-x-auto">
                   ${lightboxImages.map((src, i) => `
-                    <button onclick="setDetailMainPhoto(${i})" class="w-20 h-16 rounded-xl overflow-hidden border-2 shrink-0 transition ${i === 0 ? 'border-brandOrange' : 'border-transparent hover:border-teal'}">
+                    <button type="button" onclick="setDetailMainPhoto(${i})" class="gal-thumb w-20 h-16 rounded-xl overflow-hidden border-2 shrink-0 transition ${i === 0 ? 'border-brandOrange' : 'border-transparent hover:border-teal'}">
                       <img src="${src}" onerror="handleImgError(this, '${kind}', ${i})" class="w-full h-full object-cover" />
                     </button>
                   `).join('')}
@@ -930,34 +744,12 @@
               <p class="text-slate-600 leading-relaxed text-sm sm:text-base">${item.brief}</p>
             </div>
 
-            ${item.overview ? `
-              <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-sm">
-                <h2 class="text-xl font-extrabold text-navy mb-4 flex items-center gap-2"><span class="text-teal">✦</span> Overview, Inclusions & Exclusions</h2>
-                <div class="text-slate-700 text-sm leading-relaxed whitespace-pre-line">${item.overview}</div>
-              </div>
-            ` : ''}
-
-            ${item.itinerary ? `
-              <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-sm">
-                <h2 class="text-xl font-extrabold text-navy mb-4 flex items-center gap-2"><span class="text-brandOrange">🧭</span> Detailed Itinerary</h2>
-                <div class="text-slate-700 text-sm leading-relaxed whitespace-pre-line">${item.itinerary}</div>
-              </div>
-            ` : ''}
-
+            ${item.overview ? `<div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-sm"><h2 class="text-xl font-extrabold text-navy mb-4 flex items-center gap-2"><span class="text-teal">✦</span> Overview, Inclusions & Exclusions</h2><div class="text-slate-700 text-sm leading-relaxed whitespace-pre-line">${item.overview}</div></div>` : ''}
+            ${item.itinerary ? `<div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-sm"><h2 class="text-xl font-extrabold text-navy mb-4 flex items-center gap-2"><span class="text-brandOrange">🧭</span> Detailed Itinerary</h2><div class="text-slate-700 text-sm leading-relaxed whitespace-pre-line">${item.itinerary}</div></div>` : ''}
             ${(item.pricesDetails || item.accommodations) ? `
               <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-6">
-                ${item.pricesDetails ? `
-                  <div>
-                    <h3 class="text-base font-extrabold text-navy mb-2">💲 Seasonal Rates & Tiers</h3>
-                    <div class="text-xs sm:text-sm text-slate-600 whitespace-pre-line bg-slate-50 p-4 rounded-2xl">${item.pricesDetails}</div>
-                  </div>
-                ` : ''}
-                ${item.accommodations ? `
-                  <div>
-                    <h3 class="text-base font-extrabold text-navy mb-2">🏨 Hotels / Cabins / Policy</h3>
-                    <div class="text-xs sm:text-sm text-slate-600 whitespace-pre-line bg-slate-50 p-4 rounded-2xl">${item.accommodations}</div>
-                  </div>
-                ` : ''}
+                ${item.pricesDetails ? `<div><h3 class="text-base font-extrabold text-navy mb-2">💲 Seasonal Rates & Tiers</h3><div class="text-xs sm:text-sm text-slate-600 whitespace-pre-line bg-slate-50 p-4 rounded-2xl">${item.pricesDetails}</div></div>` : ''}
+                ${item.accommodations ? `<div><h3 class="text-base font-extrabold text-navy mb-2">🏨 Hotels / Cabins / Policy</h3><div class="text-xs sm:text-sm text-slate-600 whitespace-pre-line bg-slate-50 p-4 rounded-2xl">${item.accommodations}</div></div>` : ''}
               </div>
             ` : ''}
           </div>
@@ -966,37 +758,17 @@
             <div class="sticky top-24 bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-lg">
               <div class="border-b border-slate-100 pb-4 mb-5">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Starting Price Per Person</span>
-                <div class="text-3xl font-extrabold text-navy mt-1">
-                  ${item.price > 0 ? '$' + item.price.toLocaleString() : 'Contact for Quote'}
-                </div>
+                <div class="text-3xl font-extrabold text-navy mt-1">${item.price > 0 ? '$' + item.price.toLocaleString() : 'Contact for Quote'}</div>
               </div>
               <form onsubmit="bookViaWhatsapp(event, '${item.title.replace(/'/g, "\\'")}')" class="space-y-3.5">
-                <div>
-                  <label class="block text-xs font-bold text-navy mb-1">Full Name</label>
-                  <input id="bkName" required type="text" placeholder="Your Name" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm" />
-                </div>
+                <div><label class="block text-xs font-bold text-navy mb-1">Full Name</label><input id="bkName" required type="text" placeholder="Your Name" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm" /></div>
                 <div class="grid grid-cols-2 gap-2.5">
-                  <div>
-                    <label class="block text-xs font-bold text-navy mb-1">Travel Date</label>
-                    <input id="bkDate" required type="date" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-bold text-navy mb-1">Guests</label>
-                    <input id="bkGuests" type="number" min="1" value="2" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
-                  </div>
+                  <div><label class="block text-xs font-bold text-navy mb-1">Travel Date</label><input id="bkDate" required type="date" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /></div>
+                  <div><label class="block text-xs font-bold text-navy mb-1">Guests</label><input id="bkGuests" type="number" min="1" value="2" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /></div>
                 </div>
-                <div>
-                  <label class="block text-xs font-bold text-navy mb-1">Notes / Hotel Tier</label>
-                  <textarea id="bkNotes" rows="2" placeholder="4* or 5* hotels, private guide language..." class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"></textarea>
-                </div>
-                <button type="submit" class="w-full bg-brandOrange hover:bg-brandOrange-dark text-white font-bold py-3.5 rounded-xl transition shadow-md">
-                  💬 Instant WhatsApp Booking
-                </button>
+                <div><label class="block text-xs font-bold text-navy mb-1">Notes / Hotel Tier</label><textarea id="bkNotes" rows="2" placeholder="4* or 5* hotels, private guide language..." class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"></textarea></div>
+                <button type="submit" class="w-full bg-brandOrange hover:bg-brandOrange-dark text-white font-bold py-3.5 rounded-xl transition shadow-md">💬 Instant WhatsApp Booking</button>
               </form>
-              <div class="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-500 space-y-1.5">
-                <div>✅ No hidden fees • Direct Egyptian Operator</div>
-                <div>✅ Flexible payment (Card, Bank Wire, Cash)</div>
-              </div>
             </div>
           </div>
         </div>
@@ -1005,16 +777,21 @@
 
     function setDetailMainPhoto(idx) {
       const main = document.getElementById('detailMainImg');
-      if (main && lightboxImages[idx]) {
-        main.src = lightboxImages[idx];
-        main.onclick = () => openLightbox(idx);
-      }
+      if (!main || !lightboxImages[idx]) return;
+      main.onerror = () => handleImgError(main, lightboxKind, idx);
+      main.src = lightboxImages[idx];
+      main.parentElement.onclick = () => openLightbox(idx);
+      document.querySelectorAll('.gal-thumb').forEach((btn, i) => {
+        btn.className = `gal-thumb w-20 h-16 rounded-xl overflow-hidden border-2 shrink-0 transition ${i === idx ? 'border-brandOrange' : 'border-transparent hover:border-teal'}`;
+      });
     }
 
     function openLightbox(idx) {
       if (!lightboxImages.length) return;
       lightboxIdx = idx;
-      document.getElementById('lightboxImg').src = lightboxImages[lightboxIdx];
+      const img = document.getElementById('lightboxImg');
+      img.onerror = () => handleImgError(img, lightboxKind, lightboxIdx);
+      img.src = lightboxImages[lightboxIdx];
       document.getElementById('lightboxCounter').textContent = `${lightboxIdx + 1} / ${lightboxImages.length}`;
       document.getElementById('lightboxModal').classList.remove('hidden');
     }
@@ -1027,29 +804,18 @@
     function renderClientPayView(code) {
       const inv = (SITE_DATA.paymentLinks || []).find(x => x.code.toLowerCase() === code.toLowerCase());
       const box = document.getElementById('clientPayCard');
-      if (!inv) {
-        box.innerHTML = `<div class="text-center py-8"><h2 class="text-xl font-extrabold text-navy">Payment Reference Not Found</h2><p class="text-sm text-slate-500 mt-2">Please contact Damas Travel desk for a valid payment link.</p></div>`;
-        return;
-      }
+      if (!inv) { box.innerHTML = `<div class="text-center py-8"><h2 class="text-xl font-extrabold text-navy">Payment Reference Not Found</h2></div>`; return; }
       box.innerHTML = `
         <div class="flex items-center justify-between border-b border-slate-100 pb-5 mb-6">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-widest text-teal">Official Payment Request</span>
-            <h1 class="text-2xl font-extrabold text-navy mt-1">Damas Travel — Best Tours in Egypt</h1>
-          </div>
+          <div><span class="text-xs font-extrabold uppercase tracking-widest text-teal">Official Payment Request</span><h1 class="text-2xl font-extrabold text-navy mt-1">Damas Travel — Best Tours in Egypt</h1></div>
           <span class="bg-brandOrange/10 text-brandOrange font-extrabold text-xs px-3 py-1.5 rounded-xl">${inv.code}</span>
         </div>
         <div class="space-y-3 text-sm mb-6">
           <div class="flex justify-between py-2 border-b border-slate-50"><span class="text-slate-500">Guest Name</span><span class="font-bold text-navy">${inv.clientName}</span></div>
-          <div class="flex justify-between py-2 border-b border-slate-50"><span class="text-slate-500">Program / Service</span><span class="font-bold text-navy text-right max-w-xs">${inv.tripTitle}</span></div>
+          <div class="flex justify-between py-2 border-b border-slate-50"><span class="text-slate-500">Program</span><span class="font-bold text-navy">${inv.tripTitle}</span></div>
           <div class="flex justify-between py-2 border-b border-slate-50"><span class="text-slate-500">Amount Due</span><span class="text-2xl font-extrabold text-brandOrange">${inv.amount.toLocaleString()} ${inv.currency}</span></div>
-          ${inv.notes ? `<div class="bg-slate-50 p-3.5 rounded-xl text-xs text-slate-600">${inv.notes}</div>` : ''}
         </div>
-        ${inv.gatewayUrl ? `
-          <a href="${inv.gatewayUrl}" target="_blank" class="block w-full text-center bg-brandOrange hover:bg-brandOrange-dark text-white font-bold py-3.5 rounded-xl transition shadow-md mb-4">
-            💳 Proceed to Secure Online Card Payment
-          </a>
-        ` : ''}
+        ${inv.gatewayUrl ? `<a href="${inv.gatewayUrl}" target="_blank" class="block w-full text-center bg-brandOrange text-white font-bold py-3.5 rounded-xl shadow-md">💳 Proceed to Secure Payment</a>` : ''}
       `;
     }
 
@@ -1059,14 +825,12 @@
       const msg = `Hello Damas Travel! I would like to book:\n*Trip:* ${title}\n*Name:* ${document.getElementById('bkName').value}\n*Date:* ${document.getElementById('bkDate').value}\n*Guests:* ${document.getElementById('bkGuests').value}\n*Notes:* ${document.getElementById('bkNotes').value}`;
       window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank');
     }
-
     function submitContactForm(e) {
       e.preventDefault();
       const wa = SITE_DATA.meta.whatsapp || '201028888547';
       const msg = `Hello Damas Travel!\n*Name:* ${document.getElementById('cName').value}\n*Email:* ${document.getElementById('cEmail').value}\n*Date/Guests:* ${document.getElementById('cDate').value}\n*Inquiry:* ${document.getElementById('cMsg').value}`;
       window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank');
     }
-
     function openTailorModal() { document.getElementById('tailorModal').classList.remove('hidden'); }
     function closeTailorModal() { document.getElementById('tailorModal').classList.add('hidden'); }
     function submitTailorForm(e) {
