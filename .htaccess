@@ -1,0 +1,17 @@
+Options -Indexes
+RewriteEngine On
+
+# منع الوصول المباشر لملفات النظام والمستخدمين والباك اب
+RewriteRule ^backups/ - [F,L]
+RewriteRule ^\. - [F,L]
+
+# توجيه رابط الداشبورد المستقل /admin أو /admin/ إلى admin.html
+RewriteRule ^admin/?$ admin.html [L,QSA]
+
+# السماح بالملفات والفولدرات الحقيقية (صور، api.php، صفحات متولدة، إلخ)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# توجيه أي رابط صفحة نظيف (/packages/ أو /package/slug/) إلى index.html
+RewriteRule ^ index.html [L,QSA]

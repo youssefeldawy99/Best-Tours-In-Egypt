@@ -1,12 +1,9 @@
 {
-  "version": 2,
   "cleanUrls": true,
-  "headers": [
-    {
-      "source": "/site-data.json",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-cache" }
-      ]
-    }
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/admin/", "destination": "/admin.html" },
+    { "source": "/((?!api\\.php|site-data\\.json|sitemap\\.xml|wp-content|admin\\.html).*)", "destination": "/index.html" }
   ]
 }

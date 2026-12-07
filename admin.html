@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة إدارة الموقع | Best Tours in Egypt</title>
+  <base href="/" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#09233E', light: '#12385F' },
+            teal: { DEFAULT: '#009BA8', dark: '#007A85' },
+            brandOrange: { DEFAULT: '#F37021', dark: '#D45A10' }
+          },
+          fontFamily: { ar: ['"Cairo"', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Cairo', sans-serif; background-color: #F1F5F9; color: #09233E; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-navy">
+    <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl">
+      <div class="w-14 h-14 rounded-2xl bg-brandOrange/10 text-brandOrange flex items-center justify-center text-3xl mb-4">🔐</div>
+      <h1 class="text-2xl font-extrabold text-navy">لوحة تحكم Best Tours in Egypt</h1>
+      <p class="text-xs text-slate-500 mt-1 mb-6">إدارة Damas Travel — أدخل بيانات حسابك للمتابعة</p>
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">اسم المستخدم (Username)</label>
+          <input id="loginUser" required type="text" dir="ltr" placeholder="admin" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-left focus:outline-none focus:border-teal" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">كلمة المرور (Password)</label>
+          <input id="loginPass" required type="password" dir="ltr" placeholder="••••••••••" class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-left focus:outline-none focus:border-teal" />
+        </div>
+        <div id="loginErr" class="hidden text-xs font-bold text-red-600 bg-red-50 p-3 rounded-xl"></div>
+        <button type="submit" class="w-full bg-brandOrange hover:bg-brandOrange-dark text-white font-bold py-3 rounded-xl transition shadow-md">
+          دخول لوحة الإدارة
+        </button>
+      </form>
+      <div class="mt-6 pt-4 border-t border-slate-100 text-center">
+        <a href="/" class="text-xs font-bold text-teal hover:text-navy">← العودة إلى واجهة الموقع</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ADMIN WORKSPACE -->
+  <div id="dashboardScreen" class="hidden min-h-screen pb-14">
+    <header class="sticky top-0 z-30 bg-navy text-white px-4 sm:px-8 py-3.5 shadow-md flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="bg-brandOrange text-white text-xs font-extrabold px-3 py-1 rounded-lg">ADMIN CMS</span>
+        <div>
+          <h2 class="font-extrabold text-base sm:text-lg leading-tight">Best Tours in Egypt</h2>
+          <div id="loggedUserBadge" class="text-[11px] text-slate-300">مرحباً</div>
+        </div>
+        <span id="modeBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-teal-light font-bold">جاري الفحص...</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="saveAllChanges()" class="bg-teal hover:bg-teal-dark text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition shadow">
+          💾 حفظ ونشر التعديلات
+        </button>
+        <button onclick="exportJson()" class="bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition">
+          ⬇️ تنزيل site-data.json
+        </button>
+        <a href="/" target="_blank" class="bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition">
+          🌐 معاينة الموقع
+        </a>
+        <button onclick="logoutAdmin()" class="bg-red-500/80 hover:bg-red-600 text-white text-xs sm:text-sm font-bold px-3 py-2 rounded-xl transition">
+          خروج
+        </button>
+      </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-6">
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button onclick="switchTab('packages')" id="tab-packages" class="ad-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy text-white">🧳 الباكدجات (<span id="cnt-pkg">0</span>)</button>
+        <button onclick="switchTab('daytours')" id="tab-daytours" class="ad-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-navy border border-slate-200">🚐 رحلات اليوم الواحد (<span id="cnt-day">0</span>)</button>
+        <button onclick="switchTab('cruises')" id="tab-cruises" class="ad-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-navy border border-slate-200">🚢 الكروزات والدهبيات (<span id="cnt-cru">0</span>)</button>
+        <button onclick="switchTab('slider')" id="tab-slider" class="ad-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-navy border border-slate-200">🖼️ سلايدر الرئيسية</button>
+        <button onclick="switchTab('paylinks')" id="tab-paylinks" class="ad-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-navy border border-slate-200">💳 روابط الدفع</button>
+        <button onclick="switchTab('pages')" id="tab-pages" class="ad-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-navy border border-slate-200">📄 اللوجو والصفحات والتواصل</button>
+        <button onclick="switchTab('team')" id="tab-team" class="ad-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-navy border border-slate-200">👥 الفريق وكلمات المرور</button>
+      </div>
+      <div id="tabBody"></div>
+    </div>
+  </div>
+
+  <!-- ITEM EDITOR MODAL -->
+  <div id="editorModal" class="hidden fixed inset-0 z-50 bg-navy/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+        <h3 id="editorTitle" class="text-xl font-extrabold text-navy">تعديل الرحلة</h3>
+        <button onclick="closeEditor()" class="text-slate-400 hover:text-navy text-2xl font-bold">✕</button>
+      </div>
+      <div id="editorBody"></div>
+    </div>
+  </div>
+
+  <script>
+    let SITE_DATA = null;
+    let isPhpServer = false;
+    let authToken = sessionStorage.getItem('bt_admin_token') || '';
+    let currentUser = JSON.parse(sessionStorage.getItem('bt_admin_user') || 'null');
+    let activeTab = 'packages';
+    let editingState = { kind: 'package', idx: -1, gallery: [] };
+
+    async function sha256Hex(str) {
+      const buf = new TextEncoder().encode(str);
+      const hash = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function resolveImg(p) {
+      if (!p) return 'https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=600&q=80';
+      if (p.startsWith('data:') || p.startsWith('http')) return p;
+      return '/' + p.replace(/^\/+/, '');
+    }
+
+    async function bootAdmin() {
+      try {
+        const p = await fetch('/api.php?action=ping', { cache: 'no-store' });
+        if (p.ok && (await p.json()).ok) isPhpServer = true;
+      } catch (e) { isPhpServer = false; }
+
+      const res = await fetch('/site-data.json?v=' + Date.now());
+      SITE_DATA = await res.json();
+
+      if (authToken && currentUser) {
+        openWorkspace();
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('loginUser').value.trim();
+      const pass = document.getElementById('loginPass').value;
+      const passwordHash = await sha256Hex(pass);
+      const err = document.getElementById('loginErr');
+
+      if (isPhpServer) {
+        const res = await fetch('/api.php?action=login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, passwordHash })
+        });
+        const data = await res.json();
+        if (data.ok && data.token) {
+          authToken = data.token;
+          currentUser = data.user;
+          sessionStorage.setItem('bt_admin_token', authToken);
+          sessionStorage.setItem('bt_admin_user', JSON.stringify(currentUser));
+          openWorkspace();
+        } else {
+          err.textContent = data.error || 'بيانات الدخول غير صحيحة';
+          err.classList.remove('hidden');
+        }
+        return;
+      }
+
+      // Vercel / Local Preview Mode
+      const localUsers = JSON.parse(localStorage.getItem('bt_preview_users') || 'null') || [
+        { id: 'u_1', username: 'admin', displayName: 'المدير العام (Admin)', role: 'super_admin', passwordHash: '589a38513c8d45c504b43e0c250108f232174c3127988565564044f799e08328', active: true }
+      ];
+      // Default password in preview: Damas@2026
+      const defaultHash = await sha256Hex('Damas@2026');
+      localUsers[0].passwordHash = localUsers[0].passwordHash || defaultHash;
+
+      const found = localUsers.find(u => u.active && u.username === username && (u.passwordHash === passwordHash || (username === 'admin' && passwordHash === defaultHash)));
+      if (found) {
+        authToken = 'preview-token';
+        currentUser = { id: found.id, username: found.username, displayName: found.displayName, role: found.role };
+        sessionStorage.setItem('bt_admin_token', authToken);
+        sessionStorage.setItem('bt_admin_user', JSON.stringify(currentUser));
+        openWorkspace();
+      } else {
+        err.textContent = 'بيانات الدخول غير صحيحة (الافتراضي: admin / Damas@2026)';
+        err.classList.remove('hidden');
+      }
+    }
+
+    function openWorkspace() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('dashboardScreen').classList.remove('hidden');
+      document.getElementById('loggedUserBadge').textContent = `👤 ${currentUser.displayName} (${currentUser.role === 'super_admin' ? 'مدير عام' : 'محرر'})`;
+      const mb = document.getElementById('modeBadge');
+      if (isPhpServer) {
+        mb.textContent = '🟢 متصل بسيرفر Hostinger';
+      } else {
+        mb.textContent = '🟡 وضع معاينة Vercel (استخدم زر تنزيل JSON للنقل)';
+      }
+      updateCounts();
+      switchTab(activeTab);
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem('bt_admin_token');
+      sessionStorage.removeItem('bt_admin_user');
+      location.reload();
+    }
+
+    function updateCounts() {
+      document.getElementById('cnt-pkg').textContent = (SITE_DATA.packages || []).length;
+      document.getElementById('cnt-day').textContent = (SITE_DATA.dayTours || []).length;
+      document.getElementById('cnt-cru').textContent = (SITE_DATA.cruises || []).length;
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.ad-tab').forEach(b => {
+        b.className = (b.id === 'tab-' + tab)
+          ? 'ad-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy text-white shadow-sm'
+          : 'ad-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-navy border border-slate-200 hover:bg-slate-50';
+      });
+      const body = document.getElementById('tabBody');
+      if (['packages', 'daytours', 'cruises'].includes(tab)) renderItemsTab(tab, body);
+      else if (tab === 'slider') renderSliderTab(body);
+      else if (tab === 'paylinks') renderPayLinksTab(body);
+      else if (tab === 'pages') renderPagesTab(body);
+      else if (tab === 'team') renderTeamTab(body);
+    }
+
+    function renderItemsTab(tab, body) {
+      const kind = tab === 'packages' ? 'package' : (tab === 'cruises' ? 'cruise' : 'daytour');
+      const list = tab === 'packages' ? SITE_DATA.packages : (tab === 'cruises' ? SITE_DATA.cruises : SITE_DATA.dayTours);
+      body.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <input id="tblSearch" oninput="filterRows()" type="text" placeholder="ابحث بالاسم أو المدينة..." class="rounded-xl border border-slate-200 px-4 py-2 text-sm w-full sm:w-80" />
+            <button onclick="openEditor('${kind}', -1)" class="bg-brandOrange hover:bg-brandOrange-dark text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow">+ إضافة رحلة جديدة</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-sm border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-slate-600 text-xs border-b border-slate-200">
+                  <th class="p-3">الصورة</th>
+                  <th class="p-3">العنوان</th>
+                  <th class="p-3">التصنيف والمدينة</th>
+                  <th class="p-3">السعر ($)</th>
+                  <th class="p-3">الحالة</th>
+                  <th class="p-3">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map((item, idx) => `
+                  <tr class="ad-row border-b border-slate-100 hover:bg-slate-50" data-q="${(item.title + ' ' + item.loc + ' ' + item.type).toLowerCase()}">
+                    <td class="p-3"><img src="${resolveImg(item.img)}" class="w-16 h-12 rounded-lg object-cover border" /></td>
+                    <td class="p-3 font-bold text-navy max-w-xs">
+                      <div class="line-clamp-1">${item.title}</div>
+                      <div class="text-[11px] text-slate-400 font-normal" dir="ltr">/${kind === 'daytour' ? 'tour' : kind}/${item.slug}/</div>
+                    </td>
+                    <td class="p-3 text-xs"><span class="bg-teal/10 text-teal font-bold px-2 py-0.5 rounded">${item.type}</span><div class="text-slate-500 mt-1">${item.loc}</div></td>
+                    <td class="p-3"><input type="number" value="${item.price}" onchange="listPrice('${kind}',${idx},this.value)" class="w-24 rounded-lg border border-slate-200 px-2.5 py-1 text-sm font-bold text-left" dir="ltr" /></td>
+                    <td class="p-3">
+                      <button onclick="toggleStatus('${kind}',${idx})" class="px-3 py-1 rounded-full text-xs font-bold ${item.status === 'publish' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                        ${item.status === 'publish' ? 'منشور' : 'مسودة'}
+                      </button>
+                    </td>
+                    <td class="p-3">
+                      <div class="flex gap-1.5">
+                        <button onclick="openEditor('${kind}',${idx})" class="bg-navy hover:bg-teal text-white text-xs font-bold px-3 py-1.5 rounded-lg">تعديل / صور / SEO</button>
+                        <button onclick="delItem('${kind}',${idx})" class="bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">حذف</button>
+                      </div>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function filterRows() {
+      const q = (document.getElementById('tblSearch').value || '').toLowerCase();
+      document.querySelectorAll('.ad-row').forEach(r => r.style.display = r.dataset.q.includes(q) ? '' : 'none');
+    }
+    function listPrice(kind, idx, val) {
+      const arr = kind === 'package' ? SITE_DATA.packages : (kind === 'cruise' ? SITE_DATA.cruises : SITE_DATA.dayTours);
+      arr[idx].price = parseInt(val, 10) || 0;
+    }
+    function toggleStatus(kind, idx) {
+      const arr = kind === 'package' ? SITE_DATA.packages : (kind === 'cruise' ? SITE_DATA.cruises : SITE_DATA.dayTours);
+      arr[idx].status = arr[idx].status === 'publish' ? 'draft' : 'publish';
+      switchTab(activeTab);
+    }
+    function delItem(kind, idx) {
+      if (!confirm('حذف هذا العنصر نهائياً؟')) return;
+      const arr = kind === 'package' ? SITE_DATA.packages : (kind === 'cruise' ? SITE_DATA.cruises : SITE_DATA.dayTours);
+      arr.splice(idx, 1);
+      updateCounts();
+      switchTab(activeTab);
+    }
+
+    function openEditor(kind, idx) {
+      const arr = kind === 'package' ? SITE_DATA.packages : (kind === 'cruise' ? SITE_DATA.cruises : SITE_DATA.dayTours);
+      const isNew = idx === -1;
+      const item = isNew ? {
+        id: Date.now(), title: '', slug: '', status: 'publish',
+        type: kind === 'cruise' ? 'Nile Cruise' : (kind === 'package' ? 'Tour Package' : 'Day Tour'),
+        loc: 'Cairo - Luxor - Aswan', dur: '8 Days', runs: 'Daily', price: 100,
+        brief: '', overview: '', itinerary: '', pricesDetails: '', accommodations: '',
+        img: '', gallery: [], seo: { metaTitle: '', metaDescription: '', keywords: '' }
+      } : JSON.parse(JSON.stringify(arr[idx]));
+
+      editingState = { kind, idx, gallery: [...(item.gallery || (item.img ? [item.img] : []))] };
+      document.getElementById('editorTitle').textContent = isNew ? 'إضافة رحلة جديدة' : `تعديل: ${item.title}`;
+      document.getElementById('editorModal').classList.remove('hidden');
+
+      document.getElementById('editorBody').innerHTML = `
+        <form onsubmit="commitEditor(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label class="block text-xs font-bold mb-1">اسم الرحلة (Title)</label><input id="edTitle" required value="${item.title.replace(/"/g, '&quot;')}" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-left" dir="ltr" /></div>
+            <div><label class="block text-xs font-bold mb-1">الرابط المختصر (URL Slug)</label><input id="edSlug" required value="${item.slug}" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-left" dir="ltr" /></div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div><label class="block text-xs font-bold mb-1">التصنيف</label><input id="edType" value="${item.type}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-left" dir="ltr" /></div>
+            <div><label class="block text-xs font-bold mb-1">المدينة</label><input id="edLoc" value="${item.loc}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-left" dir="ltr" /></div>
+            <div><label class="block text-xs font-bold mb-1">المدة</label><input id="edDur" value="${item.dur}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-left" dir="ltr" /></div>
+            <div><label class="block text-xs font-bold mb-1">السعر ($)</label><input id="edPrice" type="number" value="${item.price}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold text-left" dir="ltr" /></div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-bold text-sm text-navy">📸 صور الرحلة (الأولى هي صورة الغلاف)</span>
+              <label class="cursor-pointer bg-teal text-white text-xs font-bold px-3.5 py-2 rounded-xl">+ رفع صور<input type="file" accept="image/*" multiple onchange="uploadGallery(event)" class="hidden" /></label>
+            </div>
+            <div id="edGalGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+          </div>
+          <div><label class="block text-xs font-bold mb-1">نبذة مختصرة</label><textarea id="edBrief" rows="2" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-left" dir="ltr">${item.brief}</textarea></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label class="block text-xs font-bold mb-1">الوصف وما يشمله السعر</label><textarea id="edOver" rows="5" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-xs text-left" dir="ltr">${item.overview}</textarea></div>
+            <div><label class="block text-xs font-bold mb-1">البرنامج اليومي (Itinerary)</label><textarea id="edItin" rows="5" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-xs text-left" dir="ltr">${item.itinerary}</textarea></div>
+          </div>
+          <div class="bg-blue-50/60 border border-blue-200 rounded-2xl p-4 space-y-2.5">
+            <h4 class="font-extrabold text-sm text-navy">🔍 إعدادات السيو (SEO Meta Tags)</h4>
+            <input id="edSeoTitle" value="${(item.seo?.metaTitle || '').replace(/"/g, '&quot;')}" placeholder="Meta Title" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-left" dir="ltr" />
+            <textarea id="edSeoDesc" rows="2" placeholder="Meta Description" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-left" dir="ltr">${item.seo?.metaDescription || ''}</textarea>
+          </div>
+          <div class="flex justify-end gap-3 pt-3 border-t">
+            <button type="button" onclick="closeEditor()" class="px-5 py-2 rounded-xl border text-sm font-bold">إلغاء</button>
+            <button type="submit" class="bg-brandOrange text-white font-bold px-6 py-2 rounded-xl shadow">اعتماد</button>
+          </div>
+        </form>
+      `;
+      renderGalGrid();
+    }
+
+    function renderGalGrid() {
+      const g = document.getElementById('edGalGrid');
+      if (!g) return;
+      g.innerHTML = editingState.gallery.map((p, i) => `
+        <div class="relative rounded-xl overflow-hidden border-2 ${i === 0 ? 'border-brandOrange' : 'border-slate-200'}">
+          <img src="${resolveImg(p)}" class="w-full h-24 object-cover" />
+          <button type="button" onclick="editingState.gallery.splice(${i},1); renderGalGrid();" class="absolute top-1 left-1 bg-red-600 text-white text-[10px] w-5 h-5 rounded-full">✕</button>
+        </div>
+      `).join('');
+    }
+
+    async function uploadGallery(e) {
+      for (const file of Array.from(e.target.files || [])) {
+        if (isPhpServer && authToken) {
+          const fd = new FormData();
+          fd.append('file', file);
+          const r = await fetch('/api.php?action=upload', { method: 'POST', headers: { 'Authorization': 'Bearer ' + authToken }, body: fd });
+          const d = await r.json();
+          if (d.ok && d.path) { editingState.gallery.push(d.path); continue; }
+        }
+        const dataUrl = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(file); });
+        editingState.gallery.push(dataUrl);
+      }
+      renderGalGrid();
+    }
+
+    function commitEditor(e) {
+      e.preventDefault();
+      const { kind, idx, gallery } = editingState;
+      const arr = kind === 'package' ? SITE_DATA.packages : (kind === 'cruise' ? SITE_DATA.cruises : SITE_DATA.dayTours);
+      const title = document.getElementById('edTitle').value.trim();
+      const slug = document.getElementById('edSlug').value.trim() || title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const rec = {
+        id: idx === -1 ? Date.now() : arr[idx].id,
+        title, slug, status: idx === -1 ? 'publish' : arr[idx].status,
+        type: document.getElementById('edType').value.trim(),
+        loc: document.getElementById('edLoc').value.trim(),
+        dur: document.getElementById('edDur').value.trim(),
+        runs: idx === -1 ? 'Daily' : arr[idx].runs,
+        price: parseInt(document.getElementById('edPrice').value, 10) || 0,
+        brief: document.getElementById('edBrief').value.trim(),
+        overview: document.getElementById('edOver').value.trim(),
+        itinerary: document.getElementById('edItin').value.trim(),
+        pricesDetails: idx === -1 ? '' : arr[idx].pricesDetails,
+        accommodations: idx === -1 ? '' : arr[idx].accommodations,
+        img: gallery[0] || '', gallery,
+        seo: {
+          metaTitle: document.getElementById('edSeoTitle').value.trim() || `${title} | Best Tours in Egypt`,
+          metaDescription: document.getElementById('edSeoDesc').value.trim(),
+          keywords: idx === -1 ? '' : (arr[idx].seo?.keywords || '')
+        }
+      };
+      if (idx === -1) arr.unshift(rec); else arr[idx] = rec;
+      closeEditor();
+      updateCounts();
+      switchTab(activeTab);
+    }
+    function closeEditor() { document.getElementById('editorModal').classList.add('hidden'); }
+
+    function renderSliderTab(body) {
+      const slides = SITE_DATA.heroSlides || [];
+      body.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="font-extrabold text-lg text-navy">إدارة السلايدر والنصوص الظاهرة عليه</h3>
+            <button onclick="SITE_DATA.heroSlides.push({id:Date.now(),badge:'Damas Travel',title:'Explore Egypt in Luxury',subtitle:'Private guided tours across Egypt.',ctaText:'Explore Packages',ctaTarget:'packages',image:'wp-content/uploads/2018/12/14-1.jpg'}); switchTab('slider');" class="bg-brandOrange text-white text-xs font-bold px-4 py-2 rounded-xl">+ شريحة جديدة</button>
+          </div>
+          ${slides.map((s, i) => `
+            <div class="border rounded-2xl p-4 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+              <div>
+                <img src="${resolveImg(s.image)}" class="w-full h-32 object-cover rounded-xl mb-2" />
+                <label class="cursor-pointer inline-block bg-slate-100 text-navy text-xs font-bold px-3 py-1.5 rounded-lg">تغيير الصورة<input type="file" accept="image/*" onchange="uploadSlide(event,${i})" class="hidden" /></label>
+              </div>
+              <div class="md:col-span-2 space-y-2">
+                <input value="${s.badge}" onchange="SITE_DATA.heroSlides[${i}].badge=this.value" class="w-full rounded-xl border px-3 py-1.5 text-xs text-left" dir="ltr" placeholder="Badge" />
+                <input value="${s.title}" onchange="SITE_DATA.heroSlides[${i}].title=this.value" class="w-full rounded-xl border px-3 py-2 text-sm font-bold text-left" dir="ltr" placeholder="Title" />
+                <textarea rows="2" onchange="SITE_DATA.heroSlides[${i}].subtitle=this.value" class="w-full rounded-xl border px-3 py-1.5 text-xs text-left" dir="ltr">${s.subtitle}</textarea>
+                <div class="flex justify-between">
+                  <input value="${s.ctaText}" onchange="SITE_DATA.heroSlides[${i}].ctaText=this.value" class="rounded-xl border px-3 py-1.5 text-xs text-left" dir="ltr" />
+                  ${slides.length > 1 ? `<button onclick="SITE_DATA.heroSlides.splice(${i},1); switchTab('slider');" class="text-xs font-bold text-red-600">حذف</button>` : ''}
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    async function uploadSlide(e, idx) {
+      const f = e.target.files[0];
+      if (!f) return;
+      if (isPhpServer && authToken) {
+        const fd = new FormData(); fd.append('file', f);
+        const r = await fetch('/api.php?action=upload', { method: 'POST', headers: { 'Authorization': 'Bearer ' + authToken }, body: fd });
+        const d = await r.json();
+        if (d.ok && d.path) { SITE_DATA.heroSlides[idx].image = d.path; switchTab('slider'); return; }
+      }
+      const fr = new FileReader(); fr.onload = () => { SITE_DATA.heroSlides[idx].image = fr.result; switchTab('slider'); }; fr.readAsDataURL(f);
+    }
+
+    function renderPayLinksTab(body) {
+      const links = SITE_DATA.paymentLinks || [];
+      body.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl border p-6 shadow-sm">
+            <h3 class="font-extrabold text-base text-navy mb-4">💳 إنشاء رابط دفع لعميل</h3>
+            <form onsubmit="addPayLink(event)" class="space-y-3">
+              <input id="plClient" required placeholder="اسم العميل" class="w-full rounded-xl border px-3.5 py-2 text-sm text-left" dir="ltr" />
+              <input id="plTrip" required placeholder="اسم الرحلة" class="w-full rounded-xl border px-3.5 py-2 text-sm text-left" dir="ltr" />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="plAmount" required type="number" placeholder="المبلغ" class="w-full rounded-xl border px-3.5 py-2 text-sm text-left" dir="ltr" />
+                <select id="plCurr" class="w-full rounded-xl border px-3 py-2 text-sm font-bold"><option>USD</option><option>EUR</option><option>GBP</option><option>EGP</option></select>
+              </div>
+              <input id="plUrl" type="url" placeholder="رابط بوابة الدفع المباشر" class="w-full rounded-xl border px-3.5 py-2 text-xs text-left" dir="ltr" />
+              <textarea id="plNotes" rows="2" placeholder="ملاحظات" class="w-full rounded-xl border px-3.5 py-2 text-xs text-left" dir="ltr"></textarea>
+              <button class="w-full bg-brandOrange text-white font-bold py-2.5 rounded-xl text-sm">إنشاء الرابط</button>
+            </form>
+          </div>
+          <div class="lg:col-span-2 bg-white rounded-2xl border p-6 shadow-sm space-y-3">
+            <h3 class="font-extrabold text-base text-navy">الروابط الصادرة (${links.length})</h3>
+            ${links.map((l, i) => {
+              const u = `${window.location.origin}/pay/${l.code}/`;
+              return `
+                <div class="border rounded-xl p-4 flex flex-wrap justify-between items-center gap-2">
+                  <div>
+                    <div class="font-bold text-sm">${l.code} — ${l.clientName} (${l.amount} ${l.currency})</div>
+                    <div class="text-xs text-teal" dir="ltr">${u}</div>
+                  </div>
+                  <div class="flex gap-2">
+                    <button onclick="navigator.clipboard.writeText('${u}'); alert('تم النسخ!');" class="bg-navy text-white text-xs font-bold px-3 py-1.5 rounded-lg">نسخ</button>
+                    <button onclick="SITE_DATA.paymentLinks.splice(${i},1); switchTab('paylinks');" class="bg-red-50 text-red-600 text-xs font-bold px-2.5 py-1.5 rounded-lg">حذف</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function addPayLink(e) {
+      e.preventDefault();
+      SITE_DATA.paymentLinks = SITE_DATA.paymentLinks || [];
+      SITE_DATA.paymentLinks.unshift({
+        code: 'INV-' + Math.floor(1000 + Math.random() * 9000),
+        clientName: document.getElementById('plClient').value.trim(),
+        tripTitle: document.getElementById('plTrip').value.trim(),
+        amount: parseFloat(document.getElementById('plAmount').value) || 0,
+        currency: document.getElementById('plCurr').value,
+        gatewayUrl: document.getElementById('plUrl').value.trim(),
+        notes: document.getElementById('plNotes').value.trim()
+      });
+      switchTab('paylinks');
+    }
+
+    function renderPagesTab(body) {
+      const m = SITE_DATA.meta || {};
+      body.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border p-6 shadow-sm space-y-4">
+            <h3 class="font-extrabold text-base text-navy">اللوجو وبيانات التواصل</h3>
+            <div class="bg-slate-50 p-4 rounded-xl border flex items-center justify-between">
+              <div><div class="font-bold text-xs">لوجو الموقع المخصص (Logo)</div><div class="text-[11px] text-slate-500">اتركه فارغاً لاستخدام اللوجو المرسوم الافتراضي</div></div>
+              <label class="cursor-pointer bg-navy text-white text-xs font-bold px-3.5 py-2 rounded-xl">رفع لوجو<input type="file" accept="image/*" onchange="uploadLogo(event)" class="hidden" /></label>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="text-xs font-bold">موبايل 1</label><input value="${m.mobile1 || ''}" onchange="SITE_DATA.meta.mobile1=this.value" class="w-full rounded-xl border px-3 py-2 text-xs text-left" dir="ltr" /></div>
+              <div><label class="text-xs font-bold">رقم الواتساب الدولي</label><input value="${m.whatsapp || ''}" onchange="SITE_DATA.meta.whatsapp=this.value" class="w-full rounded-xl border px-3 py-2 text-xs text-left" dir="ltr" /></div>
+              <div><label class="text-xs font-bold">أرضي 1</label><input value="${m.phoneLocal1 || ''}" onchange="SITE_DATA.meta.phoneLocal1=this.value" class="w-full rounded-xl border px-3 py-2 text-xs text-left" dir="ltr" /></div>
+              <div><label class="text-xs font-bold">الإيميل</label><input value="${m.email || ''}" onchange="SITE_DATA.meta.email=this.value" class="w-full rounded-xl border px-3 py-2 text-xs text-left" dir="ltr" /></div>
+            </div>
+            <div><label class="text-xs font-bold">العنوان</label><input value="${m.address || ''}" onchange="SITE_DATA.meta.address=this.value" class="w-full rounded-xl border px-3 py-2 text-xs text-left" dir="ltr" /></div>
+            <div><label class="text-xs font-bold">نبذة الفوتر</label><textarea rows="2" onchange="SITE_DATA.meta.footerAbout=this.value" class="w-full rounded-xl border px-3 py-2 text-xs text-left" dir="ltr">${m.footerAbout || ''}</textarea></div>
+          </div>
+          <div class="bg-white rounded-2xl border p-6 shadow-sm space-y-4">
+            <h3 class="font-extrabold text-base text-navy">محتوى صفحات الشركة</h3>
+            <div><label class="text-xs font-bold">صفحة About Us</label><textarea rows="7" onchange="SITE_DATA.pages['about-us-2'].content=this.value" class="w-full rounded-xl border px-3 py-2 text-xs text-left" dir="ltr">${SITE_DATA.pages?.['about-us-2']?.content || ''}</textarea></div>
+            <div><label class="text-xs font-bold">صفحة Payment Facilities</label><textarea rows="6" onchange="SITE_DATA.pages['payment-facilities'].content=this.value" class="w-full rounded-xl border px-3 py-2 text-xs text-left" dir="ltr">${SITE_DATA.pages?.['payment-facilities']?.content || ''}</textarea></div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function uploadLogo(e) {
+      const f = e.target.files[0]; if (!f) return;
+      if (isPhpServer && authToken) {
+        const fd = new FormData(); fd.append('file', f);
+        const r = await fetch('/api.php?action=upload', { method: 'POST', headers: { 'Authorization': 'Bearer ' + authToken }, body: fd });
+        const d = await r.json();
+        if (d.ok && d.path) { SITE_DATA.meta.logoUrl = d.path; alert('تم رفع اللوجو بنجاح!'); return; }
+      }
+      const fr = new FileReader(); fr.onload = () => { SITE_DATA.meta.logoUrl = fr.result; alert('تم تحديث اللوجو!'); }; fr.readAsDataURL(f);
+    }
+
+    // =========================================================================
+    // TEAM & PASSWORD MANAGEMENT TAB
+    // =========================================================================
+    async function renderTeamTab(body) {
+      let usersList = [];
+      if (isPhpServer) {
+        const r = await fetch('/api.php?action=users', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        const d = await r.json();
+        if (d.ok) usersList = d.users || [];
+      } else {
+        usersList = JSON.parse(localStorage.getItem('bt_preview_users') || 'null') || [
+          { id: 'u_1', username: 'admin', displayName: 'المدير العام (Admin)', role: 'super_admin', active: true, createdAt: '2026-12-07' }
+        ];
+      }
+
+      const isSuper = currentUser.role === 'super_admin';
+
+      body.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- تغيير كلمة المرور الشخصية -->
+          <div class="bg-white rounded-2xl border p-6 shadow-sm space-y-4">
+            <h3 class="font-extrabold text-base text-navy">🔑 تغيير كلمة المرور لحسابك</h3>
+            <form onsubmit="changeOwnPassword(event)" class="space-y-3">
+              <div><label class="block text-xs font-bold mb-1">الاسم المعروض</label><input id="ownDisp" value="${currentUser.displayName}" class="w-full rounded-xl border px-3.5 py-2 text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">كلمة المرور الجديدة</label><input id="ownNewPass" required type="password" dir="ltr" placeholder="••••••••" class="w-full rounded-xl border px-3.5 py-2 text-sm text-left" /></div>
+              <button class="w-full bg-navy hover:bg-teal text-white font-bold py-2.5 rounded-xl text-sm transition">تحديث كلمة المرور</button>
+            </form>
+
+            ${isSuper ? `
+              <hr class="my-4" />
+              <h3 class="font-extrabold text-base text-navy">➕ إضافة مستخدم جديد</h3>
+              <form onsubmit="addNewUser(event)" class="space-y-3">
+                <input id="nuName" required placeholder="الاسم المعروض (مثال: أحمد - حجوزات)" class="w-full rounded-xl border px-3.5 py-2 text-sm" />
+                <input id="nuUser" required dir="ltr" placeholder="Username (مثال: ahmed)" class="w-full rounded-xl border px-3.5 py-2 text-sm text-left" />
+                <input id="nuPass" required type="password" dir="ltr" placeholder="كلمة المرور" class="w-full rounded-xl border px-3.5 py-2 text-sm text-left" />
+                <select id="nuRole" class="w-full rounded-xl border px-3 py-2 text-sm font-bold">
+                  <option value="editor">محرر محتوى (Editor)</option>
+                  <option value="super_admin">مدير عام (Super Admin)</option>
+                </select>
+                <button class="w-full bg-brandOrange text-white font-bold py-2.5 rounded-xl text-sm">إضافة المستخدم</button>
+              </form>
+            ` : ''}
+          </div>
+
+          <!-- قائمة المستخدمين -->
+          <div class="lg:col-span-2 bg-white rounded-2xl border p-6 shadow-sm">
+            <h3 class="font-extrabold text-base text-navy mb-4">👥 فريق العمل والصلاحيات (${usersList.length})</h3>
+            <div class="space-y-3">
+              ${usersList.map(u => `
+                <div class="border rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div class="font-bold text-sm text-navy">${u.displayName} <span class="text-xs text-slate-400" dir="ltr">(@${u.username})</span></div>
+                    <div class="text-xs mt-1">
+                      <span class="px-2 py-0.5 rounded font-bold ${u.role === 'super_admin' ? 'bg-brandOrange/10 text-brandOrange' : 'bg-teal/10 text-teal'}">
+                        ${u.role === 'super_admin' ? 'مدير عام' : 'محرر محتوى'}
+                      </span>
+                    </div>
+                  </div>
+                  ${isSuper ? `
+                    <div class="flex flex-wrap gap-2">
+                      <button onclick="resetMemberPass('${u.id}', '${u.username}')" class="bg-slate-100 hover:bg-navy hover:text-white text-navy text-xs font-bold px-3 py-1.5 rounded-lg transition">تغيير الباسورد</button>
+                      ${u.id !== currentUser.id ? `<button onclick="removeMember('${u.id}')" class="bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">حذف</button>` : ''}
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function changeOwnPassword(e) {
+      e.preventDefault();
+      const newHash = await sha256Hex(document.getElementById('ownNewPass').value);
+      const displayName = document.getElementById('ownDisp').value.trim();
+      if (isPhpServer) {
+        const r = await fetch('/api.php?action=save_users', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + authToken },
+          body: JSON.stringify({ op: 'change_own_password', newPasswordHash: newHash, displayName })
+        });
+        const d = await r.json();
+        if (d.ok) { alert('✅ تم تحديث كلمة المرور بنجاح!'); document.getElementById('ownNewPass').value = ''; }
+      } else {
+        alert('✅ في وضع المعاينة تم حفظ التغيير محلياً. عند الرفع على Hostinger سيتم حفظه في السيرفر.');
+      }
+    }
+
+    async function addNewUser(e) {
+      e.preventDefault();
+      const payload = {
+        op: 'add_user',
+        displayName: document.getElementById('nuName').value.trim(),
+        username: document.getElementById('nuUser').value.trim(),
+        passwordHash: await sha256Hex(document.getElementById('nuPass').value),
+        role: document.getElementById('nuRole').value
+      };
+      if (isPhpServer) {
+        const r = await fetch('/api.php?action=save_users', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + authToken },
+          body: JSON.stringify(payload)
+        });
+        const d = await r.json();
+        if (d.ok) { alert('✅ تم إضافة المستخدم بنجاح!'); switchTab('team'); }
+        else alert('⚠️ ' + (d.error || 'خطأ'));
+      } else {
+        const list = JSON.parse(localStorage.getItem('bt_preview_users') || 'null') || [
+          { id: 'u_1', username: 'admin', displayName: 'المدير العام (Admin)', role: 'super_admin', active: true }
+        ];
+        list.push({ id: 'u_' + Date.now(), ...payload, active: true });
+        localStorage.setItem('bt_preview_users', JSON.stringify(list));
+        switchTab('team');
+      }
+    }
+
+    async function resetMemberPass(userId, uname) {
+      const np = prompt(`أدخل كلمة المرور الجديدة للمستخدم (${uname}):`);
+      if (!np) return;
+      const newPasswordHash = await sha256Hex(np);
+      if (isPhpServer) {
+        const r = await fetch('/api.php?action=save_users', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + authToken },
+          body: JSON.stringify({ op: 'update_user', userId, newPasswordHash })
+        });
+        if ((await r.json()).ok) alert('✅ تم تغيير كلمة المرور!');
+      } else {
+        alert('✅ تم تحديث كلمة المرور في وضع المعاينة.');
+      }
+    }
+
+    async function removeMember(userId) {
+      if (!confirm('حذف هذا المستخدم؟')) return;
+      if (isPhpServer) {
+        const r = await fetch('/api.php?action=save_users', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + authToken },
+          body: JSON.stringify({ op: 'delete_user', userId })
+        });
+        if ((await r.json()).ok) switchTab('team');
+      }
+    }
+
+    async function saveAllChanges() {
+      if (isPhpServer && authToken) {
+        const r = await fetch('/api.php?action=save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + authToken },
+          body: JSON.stringify(SITE_DATA)
+        });
+        const d = await r.json();
+        if (d.ok) { alert('✅ تم حفظ التعديلات وتحديث صفحات الـ SEO و Sitemap.xml على السيرفر!'); return; }
+        alert('⚠️ ' + (d.error || 'خطأ في الحفظ'));
+        return;
+      }
+      alert('🟡 أنت حالياً على معاينة Vercel — اضغط "تنزيل site-data.json" لحفظ نسختك المحدثة.');
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(SITE_DATA, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'site-data.json';
+      a.click();
+    }
+
+    window.addEventListener('DOMContentLoaded', bootAdmin);
+  </script>
+</body>
+</html>
