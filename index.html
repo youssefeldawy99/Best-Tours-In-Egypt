@@ -28,7 +28,7 @@
   </script>
   <style>
     html, body { width: 100%; max-width: 100%; overflow-x: hidden; margin: 0; padding: 0; background-color: #F8F9FA; color: #09233E; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
-    .hero-overlay { background: linear-gradient(95deg, rgba(9,35,62,0.92) 0%, rgba(9,35,62,0.74) 55%, rgba(9,35,62,0.35) 100%); }
+    .hero-overlay { background: linear-gradient(95deg, rgba(9,35,62,0.92) 0%, rgba(9,35,62,0.75) 55%, rgba(9,35,62,0.35) 100%); }
     .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
     .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 35px -10px rgba(9, 35, 62, 0.14); }
   </style>
@@ -100,13 +100,13 @@
     <section id="view-home" class="page-view">
       <div class="relative w-full h-[530px] sm:h-[590px] bg-navy overflow-hidden">
         <div id="heroSlidesContainer" class="w-full h-full relative"></div>
-        <button onclick="prevSlide()" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-brandOrange text-white backdrop-blur-md flex items-center justify-center transition">❮</button>
-        <button onclick="nextSlide()" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-brandOrange text-white backdrop-blur-md flex items-center justify-center transition">❯</button>
-        <div id="heroDots" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"></div>
+        <button onclick="prevSlide()" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-brandOrange text-white backdrop-blur-md flex items-center justify-center transition">❮</button>
+        <button onclick="nextSlide()" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-brandOrange text-white backdrop-blur-md flex items-center justify-center transition">❯</button>
+        <div id="heroDots" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2"></div>
       </div>
 
       <!-- QUICK SEARCH BAR -->
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 -mt-10 relative z-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 -mt-10 relative z-30">
         <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-4 gap-3">
           <div>
             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Category</label>
@@ -377,6 +377,8 @@
     let lightboxImages = [];
     let lightboxKind = 'package';
     let lightboxIdx = 0;
+    let parsedRateSeasons = [];
+    let activeSeasonIdx = 0;
 
     const FALLBACK_IMAGES = {
       package: [
@@ -540,36 +542,36 @@
     }
 
     function renderHeroSlider() {
-      const slides = SITE_DATA.heroSlides || [];
       const container = document.getElementById('heroSlidesContainer');
       const dots = document.getElementById('heroDots');
-      if (!slides.length) return;
-      const targetRouteMap = { packages: '/packages/', cruises: '/cruises/', daytours: '/day-tours/' };
-      const defaultCaptions = [
-        { badge: 'Ministry License #2189 • Since 2008', title: 'Discover the Timeless Wonders of Egypt', subtitle: 'Private Egyptologist-guided holidays, Pyramids of Giza, Luxor temples & Red Sea escapes.', cta: 'Explore Tour Packages', target: '/packages/' },
-        { badge: '5-Star Nile Ships & Boutique Dahabiyas', title: 'Sail Between Luxor & Aswan in Timeless Luxury', subtitle: 'Unforgettable Nile & Lake Nasser cruises with private shore excursions and all-inclusive comfort.', cta: 'Browse Nile Cruises', target: '/cruises/' },
-        { badge: 'Cairo • Alexandria • Luxor • Red Sea', title: 'Private Day Tours & VIP Shore Excursions', subtitle: 'Seamless airport transfers, port pickups, and custom daily adventures tailored to your schedule.', cta: 'View Day Tours', target: '/day-tours/' }
+      const defaultSlides = [
+        { image: FALLBACK_IMAGES.package[0], badge: 'Ministry License #2189 • Since 2008', title: 'Discover the Timeless Wonders of Egypt', subtitle: 'Private Egyptologist-guided holidays, Pyramids of Giza, Luxor temples & Red Sea escapes.', cta: 'Explore Tour Packages', target: '/packages/' },
+        { image: FALLBACK_IMAGES.cruise[0], badge: '5-Star Nile Ships & Boutique Dahabiyas', title: 'Sail Between Luxor & Aswan in Timeless Luxury', subtitle: 'Unforgettable Nile & Lake Nasser cruises with private shore excursions and all-inclusive comfort.', cta: 'Browse Nile Cruises', target: '/cruises/' },
+        { image: FALLBACK_IMAGES.daytour[0], badge: 'Cairo • Alexandria • Luxor • Red Sea', title: 'Private Day Tours & VIP Shore Excursions', subtitle: 'Seamless airport transfers, port pickups, and custom daily adventures tailored to your schedule.', cta: 'View Day Tours', target: '/day-tours/' }
       ];
+      const rawSlides = (SITE_DATA.heroSlides && SITE_DATA.heroSlides.length) ? SITE_DATA.heroSlides : defaultSlides;
+      const targetRouteMap = { packages: '/packages/', cruises: '/cruises/', daytours: '/day-tours/' };
 
-      container.innerHTML = slides.map((s, i) => {
-        const def = defaultCaptions[i % defaultCaptions.length];
-        const badgeTxt = (s.badge && s.badge.trim()) ? s.badge : def.badge;
-        const titleTxt = (s.title && s.title.trim()) ? s.title : def.title;
-        const subTxt   = (s.subtitle && s.subtitle.trim()) ? s.subtitle : def.subtitle;
-        const ctaTxt   = (s.ctaText && s.ctaText.trim()) ? s.ctaText : def.cta;
+      container.innerHTML = rawSlides.map((s, i) => {
+        const def = defaultSlides[i % defaultSlides.length];
+        const badgeTxt = (s.badge && String(s.badge).trim()) ? s.badge : def.badge;
+        const titleTxt = (s.title && String(s.title).trim()) ? s.title : def.title;
+        const subTxt   = (s.subtitle && String(s.subtitle).trim()) ? s.subtitle : def.subtitle;
+        const ctaTxt   = (s.ctaText && String(s.ctaText).trim()) ? s.ctaText : def.cta;
         const btnRoute = targetRouteMap[s.ctaTarget] || def.target;
+        const isCurrent = (i === currentSlide);
 
         return `
-          <div class="hero-slide absolute inset-0 transition-opacity duration-700 ${i === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}">
-            <img src="${resolveImg(s.image, 'package', i)}" onerror="this.src='${s.fallback || FALLBACK_IMAGES.package[i % 4]}'" alt="${titleTxt}" class="w-full h-full object-cover" />
-            <div class="hero-overlay absolute inset-0"></div>
-            <div class="relative z-10 max-w-7xl mx-auto px-14 sm:px-20 lg:px-24 h-full flex items-center">
+          <div style="display:${isCurrent ? 'block' : 'none'};" class="w-full h-full relative">
+            <img src="${resolveImg(s.image, 'package', i)}" onerror="this.src='${def.image}'" alt="${titleTxt}" class="w-full h-full object-cover" />
+            <div class="hero-overlay absolute inset-0 z-10"></div>
+            <div class="relative z-20 max-w-7xl mx-auto px-14 sm:px-20 lg:px-24 h-full flex items-center">
               <div class="max-w-2xl text-white">
-                <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/20 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4">
+                <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-bold px-3.5 py-1.5 rounded-full mb-4">
                   <span class="w-2 h-2 rounded-full bg-brandOrange"></span>${badgeTxt}
                 </span>
-                <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight mb-4">${titleTxt}</h1>
-                <p class="text-slate-200 text-sm sm:text-lg leading-relaxed mb-7">${subTxt}</p>
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight tracking-tight mb-4 drop-shadow">${titleTxt}</h1>
+                <p class="text-slate-100 text-sm sm:text-lg leading-relaxed mb-7 drop-shadow-sm">${subTxt}</p>
                 <div class="flex flex-wrap gap-3">
                   <a href="${btnRoute}" onclick="goRoute('${btnRoute}'); return false;" class="bg-brandOrange hover:bg-brandOrange-dark text-white font-bold px-6 py-3.5 rounded-xl transition shadow-lg">${ctaTxt}</a>
                   <button onclick="openTailorModal()" class="bg-white/15 hover:bg-white text-white hover:text-navy backdrop-blur-md border border-white/30 font-bold px-6 py-3.5 rounded-xl transition">✨ Tailor-Make My Trip</button>
@@ -580,12 +582,16 @@
         `;
       }).join('');
 
-      dots.innerHTML = slides.map((_, i) => `<button onclick="goToSlide(${i})" class="h-2.5 rounded-full transition-all ${i === currentSlide ? 'w-8 bg-brandOrange' : 'w-2.5 bg-white/50 hover:bg-white'}"></button>`).join('');
+      dots.innerHTML = rawSlides.map((_, i) => `<button onclick="goToSlide(${i})" class="h-2.5 rounded-full transition-all ${i === currentSlide ? 'w-8 bg-brandOrange' : 'w-2.5 bg-white/50 hover:bg-white'}"></button>`).join('');
       if (slideInterval) clearInterval(slideInterval);
       slideInterval = setInterval(() => nextSlide(), 5500);
     }
 
-    function goToSlide(idx) { const len = (SITE_DATA.heroSlides || []).length; if (len) { currentSlide = (idx + len) % len; renderHeroSlider(); } }
+    function goToSlide(idx) {
+      const len = (SITE_DATA.heroSlides && SITE_DATA.heroSlides.length) ? SITE_DATA.heroSlides.length : 3;
+      currentSlide = (idx + len) % len;
+      renderHeroSlider();
+    }
     function nextSlide() { goToSlide(currentSlide + 1); }
     function prevSlide() { goToSlide(currentSlide - 1); }
 
@@ -705,6 +711,120 @@
       else { document.getElementById('daySearchInput').value = term; renderDayToursPage(); }
     }
 
+    // SMART PRICING & ACCOMMODATIONS PARSER (Converts legacy WP line-by-line dumps into clean Seasonal Tabs & Tier Tables)
+    function parsePricingAndHotels(pricesText, accomText, basePrice) {
+      const pLines = (pricesText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const hLines = (accomText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+      // Extract tiers mentioned in pricesText (e.g., 3 Stars, 4 Stars, 5 Stars, Deluxe, Luxury)
+      const detectedTiers = [];
+      pLines.forEach(l => {
+        if (/^(3|4|5)\s*stars?$/i.test(l) || /^(standard|deluxe|luxury|superior|boutique)$/i.test(l)) {
+          if (!detectedTiers.includes(l)) detectedTiers.push(l);
+        }
+      });
+      const tiers = detectedTiers.length ? detectedTiers : ['4 Stars', '5 Stars'];
+
+      // Split hotel lines evenly across detected tiers if grouped sequentially
+      const tierHotels = {};
+      if (hLines.length && tiers.length) {
+        const perTier = Math.max(1, Math.ceil(hLines.length / tiers.length));
+        tiers.forEach((t, idx) => {
+          tierHotels[t] = hLines.slice(idx * perTier, (idx + 1) * perTier);
+        });
+      }
+
+      // Detect seasons (Summer Price, Winter Price, Peak / Christmas, etc.)
+      const seasons = [];
+      let curSeason = null;
+      for (let i = 0; i < pLines.length; i++) {
+        const line = pLines[i];
+        if (/price|season|summer|winter|peak|oct|may|sept|april|christmas|easter/i.test(line) && !/price per person/i.test(line) && !/\$/.test(line)) {
+          let label = line;
+          if (pLines[i + 1] && /^\(.*\)$/.test(pLines[i + 1])) {
+            label += ' ' + pLines[i + 1];
+            i++;
+          }
+          curSeason = { name: label, amounts: [] };
+          seasons.push(curSeason);
+        } else {
+          const moneyMatch = line.match(/(\d[\d,\.]*)\s*\$|\$\s*(\d[\d,\.]*)/);
+          if (moneyMatch) {
+            const val = '$' + (moneyMatch[1] || moneyMatch[2]);
+            if (!curSeason) {
+              curSeason = { name: 'Standard Season Rates', amounts: [] };
+              seasons.push(curSeason);
+            }
+            curSeason.amounts.push(val);
+          }
+        }
+      }
+
+      if (!seasons.length) {
+        return {
+          structured: false,
+          rawPrices: pricesText,
+          rawHotels: accomText,
+          seasons: [{
+            name: 'Standard Season',
+            rows: tiers.map((t, idx) => ({
+              tier: t,
+              single: basePrice > 0 ? '$' + Math.round(basePrice * (idx === 0 ? 1.3 : 1.55)) : 'On Request',
+              double: basePrice > 0 ? '$' + Math.round(basePrice * (idx === 0 ? 1 : 1.25)) : 'On Request',
+              triple: basePrice > 0 ? '$' + Math.round(basePrice * (idx === 0 ? 0.95 : 1.18)) : 'On Request',
+              hotels: tierHotels[t] || hLines
+            }))
+          }]
+        };
+      }
+
+      seasons.forEach(s => {
+        s.rows = tiers.map((t, idx) => {
+          // Handle patterns like [Single4, Single5, Double4, Double5] or [Double4, Double5]
+          let single = 'On Request', double = 'On Request', triple = 'On Request';
+          if (s.amounts.length >= tiers.length * 2) {
+            single = s.amounts[idx] || 'On Request';
+            double = s.amounts[tiers.length + idx] || 'On Request';
+            triple = s.amounts[tiers.length * 2 + idx] || double;
+          } else if (s.amounts.length >= tiers.length) {
+            double = s.amounts[idx] || 'On Request';
+            single = 'Ask Quote';
+            triple = double;
+          } else if (s.amounts.length === 1) {
+            double = s.amounts[0];
+          }
+          return { tier: t, single, double, triple, hotels: tierHotels[t] || [] };
+        });
+      });
+
+      return { structured: true, seasons, allHotels: hLines };
+    }
+
+    function selectRateOption(seasonName, tierName, roomType, priceVal) {
+      const selSeason = document.getElementById('bkSeason');
+      const selTier = document.getElementById('bkTier');
+      const selRoom = document.getElementById('bkRoom');
+      if (selSeason) selSeason.value = seasonName;
+      if (selTier) selTier.value = tierName;
+      if (selRoom) selRoom.value = roomType;
+      const badge = document.getElementById('selectedPackageBadge');
+      if (badge) {
+        badge.innerHTML = `✅ Selected: <strong>${seasonName}</strong> • <strong>${tierName}</strong> (${roomType} — ${priceVal})`;
+        badge.classList.remove('hidden');
+      }
+      document.getElementById('bookingSidebar')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function switchSeasonTab(idx) {
+      activeSeasonIdx = idx;
+      document.querySelectorAll('.season-tab-btn').forEach((btn, i) => {
+        btn.className = `season-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition ${i === idx ? 'bg-navy text-white shadow-sm' : 'bg-slate-100 text-navy hover:bg-slate-200'}`;
+      });
+      document.querySelectorAll('.season-panel').forEach((panel, i) => {
+        panel.classList.toggle('hidden', i !== idx);
+      });
+    }
+
     function renderDetailView(kind, slug) {
       const arr = kind === 'package' ? SITE_DATA.packages : (kind === 'cruise' ? SITE_DATA.cruises : SITE_DATA.dayTours);
       const item = (arr || []).find(x => x.slug === slug) || (arr || [])[0];
@@ -723,6 +843,82 @@
 
       const backRoute = kind === 'package' ? '/packages/' : (kind === 'cruise' ? '/cruises/' : '/day-tours/');
       const backLabel = kind === 'package' ? 'Back to Tour Packages' : (kind === 'cruise' ? 'Back to Cruises' : 'Back to Day Tours');
+
+      const pricingData = parsePricingAndHotels(item.pricesDetails, item.accommodations, item.price);
+      parsedRateSeasons = pricingData.seasons;
+      activeSeasonIdx = 0;
+
+      const allTierNames = [...new Set(parsedRateSeasons.flatMap(s => s.rows.map(r => r.tier)))];
+
+      const pricingWidgetHtml = (item.pricesDetails || item.accommodations || kind !== 'daytour') ? `
+        <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal">Transparent Seasonal Pricing & Hotels</span>
+              <h2 class="text-xl font-extrabold text-navy mt-0.5">💲 Rates, Seasons & Accommodations</h2>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${parsedRateSeasons.map((s, i) => `
+                <button type="button" onclick="switchSeasonTab(${i})" class="season-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition ${i === 0 ? 'bg-navy text-white shadow-sm' : 'bg-slate-100 text-navy hover:bg-slate-200'}">
+                  ${s.name}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${parsedRateSeasons.map((s, sIdx) => `
+            <div class="season-panel ${sIdx === 0 ? '' : 'hidden'} space-y-5">
+              <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="bg-navy text-white">
+                      <th class="py-3.5 px-4 font-bold">Category / Tier</th>
+                      <th class="py-3.5 px-4 font-bold text-center">Single Room</th>
+                      <th class="py-3.5 px-4 font-bold text-center">Double (Per Person)</th>
+                      <th class="py-3.5 px-4 font-bold text-center">Triple (Per Person)</th>
+                      <th class="py-3.5 px-4 font-bold text-right">Quick Select</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${s.rows.map(r => `
+                      <tr class="hover:bg-slate-50/90 transition">
+                        <td class="py-3.5 px-4 font-extrabold text-navy">
+                          <span class="inline-flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-brandOrange"></span>${r.tier}
+                          </span>
+                        </td>
+                        <td class="py-3.5 px-4 text-center font-bold text-slate-700">${r.single}</td>
+                        <td class="py-3.5 px-4 text-center font-extrabold text-teal text-base">${r.double}</td>
+                        <td class="py-3.5 px-4 text-center font-bold text-slate-700">${r.triple}</td>
+                        <td class="py-3.5 px-4 text-right">
+                          <button type="button" onclick="selectRateOption('${s.name.replace(/'/g, "\\'")}', '${r.tier.replace(/'/g, "\\'")}', 'Double Room', '${r.double}')" class="bg-brandOrange/10 hover:bg-brandOrange text-brandOrange hover:text-white font-bold text-xs px-3 py-1.5 rounded-lg transition">
+                            Choose ${r.tier}
+                          </button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+
+              ${(s.rows.some(r => r.hotels && r.hotels.length)) ? `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  ${s.rows.filter(r => r.hotels && r.hotels.length).map(r => `
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70">
+                      <div class="text-xs font-extrabold uppercase tracking-wider text-navy mb-2 flex items-center gap-1.5">
+                        <span>🏨</span><span>${r.tier} — Included Hotels / Nile Cruise</span>
+                      </div>
+                      <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+                        ${r.hotels.map(h => `<li class="flex items-start gap-2"><span class="text-teal font-bold">•</span><span>${h.replace(/^[-•]\s*/, '')}</span></li>`).join('')}
+                      </ul>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
 
       document.getElementById('detailContainer').innerHTML = `
         <a href="${backRoute}" onclick="goRoute('${backRoute}'); return false;" class="inline-flex items-center gap-2 text-sm font-bold text-teal hover:text-navy mb-6">← ${backLabel}</a>
@@ -755,30 +951,51 @@
               <p class="text-slate-600 leading-relaxed text-sm sm:text-base">${item.brief}</p>
             </div>
 
+            ${pricingWidgetHtml}
+
             ${item.overview ? `<div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-sm"><h2 class="text-xl font-extrabold text-navy mb-4 flex items-center gap-2"><span class="text-teal">✦</span> Overview, Inclusions & Exclusions</h2><div class="text-slate-700 text-sm leading-relaxed whitespace-pre-line">${item.overview}</div></div>` : ''}
             ${item.itinerary ? `<div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-sm"><h2 class="text-xl font-extrabold text-navy mb-4 flex items-center gap-2"><span class="text-brandOrange">🧭</span> Detailed Itinerary</h2><div class="text-slate-700 text-sm leading-relaxed whitespace-pre-line">${item.itinerary}</div></div>` : ''}
-            ${(item.pricesDetails || item.accommodations) ? `
-              <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-6">
-                ${item.pricesDetails ? `<div><h3 class="text-base font-extrabold text-navy mb-2">💲 Seasonal Rates & Tiers</h3><div class="text-xs sm:text-sm text-slate-600 whitespace-pre-line bg-slate-50 p-4 rounded-2xl">${item.pricesDetails}</div></div>` : ''}
-                ${item.accommodations ? `<div><h3 class="text-base font-extrabold text-navy mb-2">🏨 Hotels / Cabins / Policy</h3><div class="text-xs sm:text-sm text-slate-600 whitespace-pre-line bg-slate-50 p-4 rounded-2xl">${item.accommodations}</div></div>` : ''}
-              </div>
-            ` : ''}
           </div>
 
-          <div class="lg:col-span-1">
+          <div id="bookingSidebar" class="lg:col-span-1">
             <div class="sticky top-24 bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-lg">
-              <div class="border-b border-slate-100 pb-4 mb-5">
+              <div class="border-b border-slate-100 pb-4 mb-4">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Starting Price Per Person</span>
                 <div class="text-3xl font-extrabold text-navy mt-1">${item.price > 0 ? '$' + item.price.toLocaleString() : 'Contact for Quote'}</div>
+                <div id="selectedPackageBadge" class="hidden mt-2.5 text-xs bg-teal/10 text-teal px-3 py-2 rounded-xl"></div>
               </div>
-              <form onsubmit="bookViaWhatsapp(event, '${item.title.replace(/'/g, "\\'")}')" class="space-y-3.5">
+              <form onsubmit="bookViaWhatsapp(event, '${item.title.replace(/'/g, "\\'")}')" class="space-y-3">
                 <div><label class="block text-xs font-bold text-navy mb-1">Full Name</label><input id="bkName" required type="text" placeholder="Your Name" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm" /></div>
                 <div class="grid grid-cols-2 gap-2.5">
                   <div><label class="block text-xs font-bold text-navy mb-1">Travel Date</label><input id="bkDate" required type="date" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /></div>
                   <div><label class="block text-xs font-bold text-navy mb-1">Guests</label><input id="bkGuests" type="number" min="1" value="2" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /></div>
                 </div>
-                <div><label class="block text-xs font-bold text-navy mb-1">Notes / Hotel Tier</label><textarea id="bkNotes" rows="2" placeholder="4* or 5* hotels, private guide language..." class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"></textarea></div>
-                <button type="submit" class="w-full bg-brandOrange hover:bg-brandOrange-dark text-white font-bold py-3.5 rounded-xl transition shadow-md">💬 Instant WhatsApp Booking</button>
+                ${kind !== 'daytour' ? `
+                  <div>
+                    <label class="block text-xs font-bold text-navy mb-1">Travel Season</label>
+                    <select id="bkSeason" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-navy">
+                      ${parsedRateSeasons.map(s => `<option value="${s.name}">${s.name}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                      <label class="block text-xs font-bold text-navy mb-1">Hotel / Cruise Tier</label>
+                      <select id="bkTier" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-navy">
+                        ${allTierNames.map(t => `<option value="${t}">${t}</option>`).join('')}
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-navy mb-1">Room Type</label>
+                      <select id="bkRoom" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-navy">
+                        <option value="Double Room">Double Room</option>
+                        <option value="Single Room">Single Room</option>
+                        <option value="Triple Room">Triple Room</option>
+                      </select>
+                    </div>
+                  </div>
+                ` : ''}
+                <div><label class="block text-xs font-bold text-navy mb-1">Notes / Guide Language</label><textarea id="bkNotes" rows="2" placeholder="English/Spanish guide, flight arrival time..." class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm"></textarea></div>
+                <button type="submit" class="w-full bg-brandOrange hover:bg-brandOrange-dark text-white font-bold py-3.5 rounded-xl transition shadow-md">💬 Send Selected Inquiry via WhatsApp</button>
               </form>
             </div>
           </div>
@@ -833,7 +1050,11 @@
     function bookViaWhatsapp(e, title) {
       e.preventDefault();
       const wa = SITE_DATA.meta.whatsapp || '201028888547';
-      const msg = `Hello Damas Travel! I would like to book:\n*Trip:* ${title}\n*Name:* ${document.getElementById('bkName').value}\n*Date:* ${document.getElementById('bkDate').value}\n*Guests:* ${document.getElementById('bkGuests').value}\n*Notes:* ${document.getElementById('bkNotes').value}`;
+      const season = document.getElementById('bkSeason')?.value || '';
+      const tier = document.getElementById('bkTier')?.value || '';
+      const room = document.getElementById('bkRoom')?.value || '';
+      const optionLine = (season || tier) ? `\n*Selected Option:* ${season} | ${tier} | ${room}` : '';
+      const msg = `Hello Damas Travel! I would like to inquire/book:\n*Trip:* ${title}${optionLine}\n*Name:* ${document.getElementById('bkName').value}\n*Date:* ${document.getElementById('bkDate').value}\n*Guests:* ${document.getElementById('bkGuests').value}\n*Notes:* ${document.getElementById('bkNotes').value}`;
       window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank');
     }
     function submitContactForm(e) {
